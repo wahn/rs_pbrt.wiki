@@ -19,7 +19,14 @@ The first **613** lines are mainly used to create parts of
 the [documentation][docs] and **example code** mentioned there. More
 examples are kept in a subdirectory (called **examples**) and the one
 file used to render the image above is called
-**pbrt_spheres_differentials_texfilt.rs**.
+**pbrt_spheres_differentials_texfilt.rs**. Version 0.1.0 consists of
+**51** public **structs**, **5 enums**, **5 traits**, and **61**
+public functions:
+
+```
+> grep "^pub fn" lib.rs | wc
+     61     500    3549
+```
 
 [pbrt]:http://www.pbrt.org/
 [org_pic]: https://www.janwalter.org/assets/spheres-differentials-texfilt.png
