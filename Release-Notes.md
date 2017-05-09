@@ -15,5 +15,9 @@ Version 0.1.0 keeps the library in a single file with **7173** lines of code:
   7173  31925 268293 lib.rs
 ```
 
+The first **613** lines are mainly used to create parts of the
+[documentation][docs] and **example code** mentioned there.
+
 [pbrt]:http://www.pbrt.org/
 [org_pic]: https://www.janwalter.org/assets/spheres-differentials-texfilt.png
+[docs]: https://www.janwalter.org/doc/rust/pbrt/index.html
