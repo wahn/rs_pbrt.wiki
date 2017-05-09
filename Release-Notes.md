@@ -24,6 +24,12 @@ file used to render the image above is called
 public functions:
 
 ```
+> grep "^pub struct" lib.rs | wc
+     51     204    1302
+> grep "^pub enum" lib.rs | wc
+      5      20     115
+> grep "^pub trait" lib.rs | wc
+      5      20     108
 > grep "^pub fn" lib.rs | wc
      61     500    3549
 ```
