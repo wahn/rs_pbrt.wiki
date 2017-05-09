@@ -6,7 +6,14 @@ First picture rendered via Rust version of [PBRT][pbrt]:
 
 ![First picture rendered via Rust version of PBRT](https://www.janwalter.org/assets/spheres-differentials-texfilt_v0_1_0.png)
 
-The original scene, rendered by the C++ version of PBRT can be seen [here][org_pic].
+The original scene, rendered by the C++ version of **PBRT**, can be seen [here][org_pic].
+
+Version 0.1.0 keeps the library in a single file with **7173** lines of code:
+
+```
+> wc lib.rs 
+  7173  31925 268293 lib.rs
+```
 
 [pbrt]:http://www.pbrt.org/
 [org_pic]: https://www.janwalter.org/assets/spheres-differentials-texfilt.png
