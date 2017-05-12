@@ -1,5 +1,24 @@
 # Release Notes
 
+## v0.1.1
+
+Improved picture rendered via Rust version of [PBRT][pbrt]:
+
+![Improved picture rendered via Rust version of PBRT](https://www.janwalter.org/assets/spheres-differentials-texfilt_v0_1_1.png)
+
+Basically the black spots on the ground of the test scene are gone
+now.
+
+- fixed bug in DistantLight::sample_li()
+- switched to f32 for Float
+- fixed get_1d()
+- calculate ray.time via lerp()
+- fixed some precision issues
+- corrected absolute error for transformed point
+- use double precision in vec3_cross()
+- implement division by multiplying with inverse
+- normalizing vectors
+
 ## v0.1.0
 
 First picture rendered via Rust version of [PBRT][pbrt]:
