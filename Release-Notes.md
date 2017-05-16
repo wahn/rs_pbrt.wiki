@@ -6,13 +6,13 @@ Correct picture for matte material rendered via Rust version of [PBRT][pbrt]:
 
 ![Improved picture rendered via Rust version of PBRT](https://www.janwalter.org/assets/spheres-differentials-texfilt_v0_1_2.png)
 
-The scene should render correctly now (using only matte materials).
+The scene should render correctly now (using only **matte** materials).
 
 - Sphere::phi_max in radians
 - implemented Transform::transform_surface_interaction()
 - implemented Transform::transform_normal()
 - implemented Transform::transform_point_with_abs_error()
-- changed 'struct Shading' to use some normals instead if vectors
+- changed 'struct Shading' to use some normals instead of vectors
 - added vec3_abs_dot_nrm()
 - renamed vec3_cross() to vec3_cross_vec3()
 - impl<T> Neg for Normal3<T>
