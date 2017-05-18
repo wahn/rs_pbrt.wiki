@@ -10,21 +10,21 @@ version of [PBRT][pbrt]:
 The scene should render correctly now (using **matte** and **mirror**
 materials).
 
-- Implemented MirrorMaterial::compute_scattering_functions()
-- MirrorMaterial::bsdf()
-- New struct SpecularReflection (implementing f(), sample\_f(), and
-  get\_type() for Bxdf trait)
-- New trait Fresnel with Fresnel::evaluate()
-- FresnelNoOp implementing Fresnel::evaluate()
-- Bxdf::sample\_f()
-- LambertianReflection::sample\_f() and OrenNayar::sample\_f(
-- Bsdf::components(), Bsdf::local\_to\_world, and Bsdf::sample\_f()
-- SurfaceInteraction::spawn\_ray()
-- New functions cosine_sample_hemisphere() and concentric_sample_disk()
-- operator+ and operator* on Normal3<T>
-- operator[] on Point2<T>
-- New constants: PI\_OVER\_2 and PI\_OVER\_4
-- New utility function cos_theta()
+- Implemented `MirrorMaterial::compute_scattering_functions()`
+- `MirrorMaterial::bsdf()`
+- New `struct SpecularReflection` (implementing `f()`, `sample_f()`, and
+  `get_type()` for `Bxdf` trait)
+- New `trait Fresnel` with `Fresnel::evaluate()`
+- New struct `FresnelNoOp` implementing `Fresnel::evaluate()`
+- `Bxdf::sample_f()`
+- `LambertianReflection::sample_f()` and `OrenNayar::sample_f()`
+- `Bsdf::components()`, `Bsdf::local_to_world()`, and `Bsdf::sample_f()`
+- `SurfaceInteraction::spawn_ray()`
+- New functions `cosine_sample_hemisphere()` and `concentric_sample_disk()`
+- `operator+` and `operator*` on `Normal3<T>`
+- `operator[]` on `Point2<T>`
+- New constants: `PI_OVER_2` and `PI_OVER_4`
+- New utility function `cos_theta()`
 
 ## v0.1.2
 
