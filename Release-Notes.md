@@ -1,5 +1,31 @@
 # Release Notes
 
+## v0.1.3
+
+Scene with a mirror material on the second sphere, rendered via Rust
+version of [PBRT][pbrt]:
+
+![Improved picture rendered via Rust version of PBRT](https://www.janwalter.org/assets/spheres-differentials-texfilt_v0_1_3.png)
+
+The scene should render correctly now (using **matte** and **mirror**
+materials).
+
+- Implemented MirrorMaterial::compute_scattering_functions()
+- MirrorMaterial::bsdf()
+- New struct SpecularReflection (implementing f(), sample\_f(), and
+  get\_type() for Bxdf trait)
+- New trait Fresnel with Fresnel::evaluate()
+- FresnelNoOp implementing Fresnel::evaluate()
+- Bxdf::sample\_f()
+- LambertianReflection::sample\_f() and OrenNayar::sample\_f(
+- Bsdf::components(), Bsdf::local\_to\_world, and Bsdf::sample\_f()
+- SurfaceInteraction::spawn\_ray()
+- New functions cosine_sample_hemisphere() and concentric_sample_disk()
+- operator+ and operator* on Normal3<T>
+- operator[] on Point2<T>
+- New constants: PI\_OVER\_2 and PI\_OVER\_4
+- New utility function cos_theta()
+
 ## v0.1.2
 
 Correct picture for matte material rendered via Rust version of [PBRT][pbrt]:
