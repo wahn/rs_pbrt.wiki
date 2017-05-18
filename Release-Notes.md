@@ -1,5 +1,15 @@
 # Release Notes
 
+## v0.1.4
+
+Scene with a glass material on the first sphere and a mirror material
+on the second sphere, rendered via Rust version of [PBRT][pbrt]:
+
+![Improved picture rendered via Rust version of PBRT](https://www.janwalter.org/assets/spheres-differentials-texfilt_v0_1_4.png)
+
+The scene should render correctly now (using **matte**, **mirror**,
+and **glass** materials).
+
 ## v0.1.3
 
 Scene with a mirror material on the second sphere, rendered via Rust
