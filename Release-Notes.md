@@ -10,6 +10,18 @@ on the second sphere, rendered via Rust version of [PBRT][pbrt]:
 The scene should render correctly now (using **matte**, **mirror**,
 and **glass** materials).
 
+- New **structs**: `SpecularTransmission` (implementing `Bxdf` trait),
+  `TrowbridgeReitzDistribution`
+- New **functions**: `nrm_faceforward_vec3()`, `refract()`,
+  `fr_dielectric()`, `GlassMaterial::bsdf()`,
+  `DirectLightingIntegrator::specular_transmit()`
+- New **operators**: `RGBSpectrum::operator-`
+- New **parameters**: `GlassMaterial::remap_roughness`
+- Changed signature of trait function `Fresnel::evaluate()`
+- `impl Fresnel for FresnelDielectric`
+- New `fresnel` parameter in constructor of `SpecularReflection`
+- `#[derive(PartialEq)]` for `TransportMode`
+
 ## v0.1.3
 
 Scene with a mirror material on the second sphere, rendered via Rust
