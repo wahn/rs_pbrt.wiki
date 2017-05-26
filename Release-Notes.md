@@ -1,5 +1,13 @@
 # Release Notes
 
+## v0.1.6
+
+Scene with a **glass** material on the first sphere and a **mirror**
+material on the second sphere. The ground triangles use a texture on a
+**matte** material. Rendered via the Rust version of [PBRT][pbrt]:
+
+![Improved picture rendered via Rust version of PBRT](https://www.janwalter.org/assets/spheres-differentials-texfilt_v0_1_6.png)
+
 ## v0.1.5
 
 Scene with a **glass** material on the first sphere and a **mirror**
