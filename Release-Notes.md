@@ -1,5 +1,10 @@
 # Release Notes
 
+## v0.1.7
+
+Version v0.1.7 renders the same image as v0.1.6 **using all**
+available **CPUs**.
+
 ## v0.1.6
 
 Scene with a **glass** material on the first sphere and a **mirror**
