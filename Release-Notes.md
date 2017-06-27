@@ -71,6 +71,14 @@ Options:
     -v, --version       print version number
 ```
 
+**Warning:** If you want to compile the **pest_test** executable you
+  need to download and compile with **Rust nightly**:
+
+```
+rustup install nightly
+rustup default nightly
+```
+
 If you run the example executable with one of the provided examples
 (currently only one works), you will see that tokens get generated:
 
