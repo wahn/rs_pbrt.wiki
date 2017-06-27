@@ -1,5 +1,138 @@
 # Release Notes
 
+## v0.1.8
+
+Version 0.1.8 still keeps the library in a single file with **9725**
+lines of code:
+
+```
+> wc lib.rs 
+  9725  42500 362833 lib.rs
+```
+
+The first **613** lines are mainly used to create parts of the
+[documentation][docs] and **example code** mentioned there. More
+examples are kept in a subdirectory (called **examples**).
+
+Version 0.1.8 consists of **73** public **structs**, **6 enums**, **12
+traits**, and **86** public functions:
+
+```
+> grep "^pub struct" lib.rs | wc
+     73     293    1943
+> grep "^pub enum" lib.rs | wc
+      6      24     136
+> grep "^pub trait" lib.rs | wc
+     12      49     281
+> grep "^pub fn" lib.rs | wc
+     86     709    4934
+```
+
+This version still renders the images shown below, via an example,
+which generates a scene and gives you a couple of options how to
+render the scene:
+
+```
+> cargo test --release
+> ./target/release/examples/pbrt_spheres_differentials_texfilt -h
+Usage: ./target/release/examples/pbrt_spheres_differentials_texfilt [options]
+
+Options:
+    -h, --help          print this help menu
+    -c, --checker       use procedural texture
+    -i, --image         use image texture
+    -n, --none          use no texture
+    -m, --matte         use only matte materials
+    -v, --version       print version number
+```
+
+There is another example program which can render a teapot scene with
+2328 triangles:
+
+![Teapot scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/teapot-area-light-debug.png)
+
+But I removed the Rust code which generates most of the triangles and
+checked in only a version with the ground plane triangles. The reason
+is that the resulting 120k lines of Rust code take several minutes to
+compile.
+
+Therefore I started to work on [issue #3][issue_003] and invested some
+time to investigate, if I could use a crate called [pest][pest] to
+write a parser for the scene description. The current example code has
+a help message, which tells you how to parse an input file:
+
+```
+> ./target/release/examples/pest_test -h
+Usage: ./target/release/examples/pest_test [options]
+
+Options:
+    -h, --help          print this help menu
+    -i FILE             parse an input file
+    -v, --version       print version number
+```
+
+If you run the example executable with one of the provided examples
+(currently only one works), you will see that tokens get generated:
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/pest_test.pbrt
+FILE = assets/scenes/pest_test.pbrt
+[Token { rule: statement, start: 0, end: 30 }, Token { rule: look_at, start: 0, end: 30 }, ...
+Token { rule: last_statement, start: 732, end: 740 }]
+do something with created tokens ...
+LookAt 0 10 100 0 -1 0 0 1 0
+
+Camera "perspective"
+  "float fov" [30]
+
+PixelFilter "mitchell"
+  "float xwidth" [2]
+  "float ywidth" [2]
+
+Sampler "halton"
+
+
+Film "image"
+  "integer xresolution" [200]
+  "integer yresolution" [200]
+  "string filename" ["simple.png"]
+WorldBegin
+AttributeBegin
+CoordSysTransform "camera"
+
+LightSource "distant"
+  "point from" [0 0 0]
+  "point to" [0 0 1]
+  "rgb L" [3 3 3]
+AttributeEnd
+AttributeBegin
+Rotate 135 1 0 0
+
+Texture "checks" "spectrum" "checkerboard"
+  "float uscale" [4]
+  "float vscale" [4]
+  "rgb tex1" [1 0 0]
+  "rgb tex2" [0 0 1]
+
+Material "matte"
+  "texture Kd" "checks"
+
+Shape "disk"
+  "float radius" [20]
+  "float height" [-1]
+AttributeEnd
+WorldEnd
+done.
+```
+
+The tokens are then used to print the read information in a slightly
+different formating to prove that all read information is ready to be
+used in API calls to actually generate geometry and render a parsed
+scene description. I have to work on that API next and the parser has
+to be changed to parse more scene description files. I would say if it
+can parse the scene file used for the previous images I call it
+another release.
+
 ## v0.1.7
 
 Version v0.1.7 renders the same image as v0.1.6 **using all**
@@ -148,3 +281,5 @@ public functions:
 [pbrt]:http://www.pbrt.org/
 [org_pic]: https://www.janwalter.org/assets/spheres-differentials-texfilt.png
 [docs]: https://www.janwalter.org/doc/rust/pbrt/index.html
+[issue_003]: https://github.com/wahn/rs_pbrt/issues/3
+[pest]: https://github.com/pest-parser/pest
