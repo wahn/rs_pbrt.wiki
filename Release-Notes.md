@@ -1,5 +1,110 @@
 # Release Notes
 
+## v0.1.9
+
+Version 0.1.9 can parse both provided test scenes now:
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/example.pbrt
+FILE = assets/scenes/example.pbrt
+[Token { rule: statement, start: 0, end: 30 }, ...
+... Token { rule: last_statement, start: 732, end: 741 }]
+do something with created tokens ...
+LookAt 0 10 100 0 -1 0 0 1 0
+Camera "perspective" 
+  "float fov" [30]
+PixelFilter "mitchell" 
+  "float xwidth" [2]
+  "float ywidth" [2]
+Sampler "halton" 
+Film "image" 
+  "integer xresolution" [200]
+  "integer yresolution" [200]
+  "string filename" ["simple.png"]
+WorldBegin
+AttributeBegin
+CoordSysTransform "camera" 
+LightSource "distant" 
+  "point from" [0 0 0]
+  "point to" [0 0 1]
+  "rgb L" [3 3 3]
+AttributeEnd
+AttributeBegin
+Rotate 135 1 0 0
+Texture "checks" "spectrum" "checkerboard" 
+  "float uscale" [4]
+  "float vscale" [4]
+  "rgb tex1" [1 0 0]
+  "rgb tex2" [0 0 1]
+Material "matte" 
+  "texture Kd" "checks"
+Shape "disk" 
+  "float radius" [20]
+  "float height" [-1]
+AttributeEnd
+WorldEnd
+done.
+```
+
+The second scene should render in the next release after parsing the
+scene description:
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/spheres-differentials-texfilt.pbrt
+FILE = assets/scenes/spheres-differentials-texfilt.pbrt
+[Token { rule: statement, start: 1, end: 29 }, ...
+... Token { rule: last_statement, start: 1070, end: 1079 }]
+do something with created tokens ...
+LookAt 2 2 5 0 -0.4 0 0 1 0
+Camera "perspective" 
+  "float fov" [30]
+Film "image" 
+  "integer xresolution" [1000]
+  "integer yresolution" [500]
+  "string filename" ["spheres-differentials-texfilt.exr"]
+Integrator "directlighting" 
+  "integer maxdepth" [10]
+Sampler "lowdiscrepancy" 
+  "integer pixelsamples" [1]
+PixelFilter "box" 
+WorldBegin
+LightSource "distant" 
+  "point from" [0 10 0]
+  "point to" [0 0 0]
+  "rgb L" [3.141593 3.141593 3.141593]
+AttributeBegin
+Translate 0.25 0 0
+Texture "checker" "color" "checkerboard" 
+  "vector v1" [1 0 0]
+  "vector v2" [0 0 1]
+  "string mapping" ["planar"]
+  "string aamode" ["none"]
+Texture "lines-tex" "color" "imagemap" 
+  "float uscale" [100]
+  "float vscale" [100]
+  "string filename" ["textures/lines.png"]
+Material "matte" 
+  "texture Kd" "lines-tex"
+Shape "trianglemesh" 
+  "integer indices" [ 0 2 1 0 3 2 ]
+  "float st" [ 0 0 1 0 0 1 1 1 ]
+  "point P" [
+    -100 -1 -100 
+    400 -1 -100 
+    400 -1 400 
+    -100 -1 400 
+  ]
+AttributeEnd
+Translate -1.3 0 0
+Material "mirror" 
+Shape "sphere" 
+Translate 2.6 0 0
+Material "glass" 
+Shape "sphere" 
+WorldEnd
+done.
+```
+
 ## v0.1.8
 
 Version 0.1.8 still keeps the library in a single file with **9725**
