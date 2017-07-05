@@ -20,8 +20,8 @@ rustup install nightly
 rustup default nightly
 ```
 
-You can compile with **Rust stable** if you remove the *pest_test.rs*
-file before compilation:
+You can compile with **Rust stable** if you remove the
+**pest_test.rs** file before compilation:
 
 ```
 rm examples/pest_test.rs
