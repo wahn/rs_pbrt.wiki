@@ -1,5 +1,38 @@
 # Release Notes
 
+## v0.1.10
+
+Version 0.1.10 can **parse and render** the first provided test scenes
+now:
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/spheres-differentials-texfilt.pbrt
+...
+Writing image "pbrt.png" ...
+```
+
+![Same image as in version v0.1.6, but parsed from a PBRT scene
+ description
+ file](https://www.janwalter.org/assets/spheres-differentials-texfilt_v0_1_6.png)
+
+The second provided scene can be parsed but does **not render** (yet):
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/example.pbrt
+...
+do something with created tokens ...
+...
+TODO: UVMapping2D
+...
+TODO: CreateDiskShape
+...
+WorldEnd
+done.
+```
+
+The next release should either render that second test scene or
+provide another scene which renders.
+
 ## v0.1.9
 
 Version 0.1.9 can parse both provided test scenes now:
