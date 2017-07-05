@@ -1,5 +1,3 @@
-# rs_pbrt
-
 **Rust** crate to implement at least parts of the PBRT book's C++ code:
 
 http://www.pbrt.org
@@ -8,10 +6,11 @@ Current **Rust** documentation:
 
 https://www.janwalter.org/doc/rust/pbrt/index.html
 
-## Current Status
+# Current Status
 
-The the library is kept in a single file (called *src/lib.rs*), an
-example directory contains several example files using the library.
+The library is kept in a **single file** (called **src/lib.rs**), an
+**example directory** contains several example files using the
+library.
 
 **Warning:** If you want to compile the **pest_test** executable you
   need to download and compile with **Rust nightly**:
@@ -30,7 +29,7 @@ rustup default stable
 cargo test --release
 ```
 
-### API
+## API
 
 One executable does use the library and generates a test scene purely
 with **API** calls:
@@ -48,23 +47,23 @@ Options:
     -v, --version       print version number
 ```
 
-#### Checker
+### Checker
 
 ![Use procedural texture](https://www.janwalter.org/assets/spheres-differentials-texfilt_v0_1_5.png)
 
-#### Image
+### Image
 
 ![Use image texture](https://www.janwalter.org/assets/spheres-differentials-texfilt_v0_1_6.png)
 
-#### No Texture
+### No Texture
 
 ![use no texture](https://www.janwalter.org/assets/spheres-differentials-texfilt_v0_1_4.png)
 
-#### Matte
+### Matte
 
 ![Only matte materials](https://www.janwalter.org/assets/spheres-differentials-texfilt_v0_1_2.png)
 
-### Parser
+## Parser
 
 The second executable can parse a scene description via the
 [pest][pest] crate and has to be compiled with **Rust nightly**:
@@ -85,7 +84,7 @@ Options:
     -v, --version       print version number
 ```
 
-#### Spheres
+### Spheres
 
 You can render the same test scene as above (using a texture file on
 the ground) like this:
@@ -94,7 +93,7 @@ the ground) like this:
 ./target/release/examples/pest_test -i assets/scenes/spheres-differentials-texfilt.pbrt
 ```
 
-#### Example .pbrt File
+### Example .pbrt File
 
 The second provided scene can be parsed but does **not render** (yet):
 
