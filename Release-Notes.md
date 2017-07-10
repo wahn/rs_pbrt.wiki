@@ -14,7 +14,7 @@ done.
 
 ![Teapot scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/teapot-area-light_v0.1.11.png)
 
-If you compare that with the result rendered by the C++ version of PBRT:
+If you compare that with the result rendered by the **C++** version of PBRT:
 
 ![Original teapot scene rendered via C++ version of PBRT](https://www.janwalter.org/assets/teapot-area-light.png)
 
@@ -38,7 +38,8 @@ AttributeEnd
 ...
 ```
 
-We also ignore the `Sampler "halton" ...` and `Accelerator "kdtree"1 lines for now.
+We also ignore the `Sampler "halton" ...` and `Accelerator "kdtree"1`
+lines for now.
 
 An interesting fact of this release is that we do avoid a **fatal**
 runtime error, a **stack overflow**, by spawning a thread with a bigger stack:
@@ -51,17 +52,10 @@ fn main() {
 ...
     }).unwrap();
     let _res = child.join().unwrap();
-}use std::thread;
-...
-fn main() {
-    let child = thread::Builder::new().stack_size(32 * 1024 * 1024).spawn(move || {
-...
-    }).unwrap();
-    let _res = child.join().unwrap();
 }
 ```
 
-The next release should illuminate this scene as well with the area light source.
+The next release should illuminate this scene as well with the **area light source**.
 
 ## v0.1.10
 
