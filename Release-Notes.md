@@ -1,5 +1,56 @@
 # Release Notes
 
+## v0.1.12
+
+Version 0.1.12 can **parse and render** the teapot scene correctly:
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/teapot-area-light.pbrt
+...
+Writing image "pbrt.png" ...
+done.
+```
+
+![Teapot scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/teapot-area-light_v0.1.12.png)
+
+If you compare that with the result rendered by the **C++** version of PBRT:
+
+![Original teapot scene rendered via C++ version of PBRT](https://www.janwalter.org/assets/teapot-area-light.png)
+
+You will notice only minor differences. The problem is that we still
+use slightly different setting on the C++ side. I updated the scene
+description file so we use the same settings on the C++ side and the
+Rust side:
+
+```diff
+> diff teapot-area-light.pbrt teapot-area-light.pbrt.~90ae05b4d49cbbd900b8ef5f55be46f25de0557d~ 
+8,11c8,9
+< Integrator "directlighting" "integer maxdepth" [10]
+< #Integrator "directlighting" 
+< Sampler "lowdiscrepancy" "integer pixelsamples" [1]
+< #Sampler "halton" "integer pixelsamples" [8]
+---
+> Integrator "directlighting" 
+> Sampler "halton" "integer pixelsamples" [8]
+13c11
+< #Accelerator "kdtree"
+---
+> Accelerator "kdtree"
+```
+
+Now the resulting differences are only visible with false colors:
+
+```shell
+> imf_diff -d -f pbrt.png teapot-area-light.png diff.jpg
+differing pixels:	  0.273% (179 of 65536)
+average difference:	  4.640%
+maximum difference:	 53.807%
+Summary: Some pixels differ strongly.
+== "pbrt.png" and "teapot-area-light.png" are different
+```
+
+![Compare C++ version of PBRT cs. Rust version](https://www.janwalter.org/assets/diff-teapot-area-light_v0.1.12.jpg)
+
 ## v0.1.11
 
 Version 0.1.11 can **parse and render** another provided test scenes
