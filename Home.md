@@ -93,9 +93,22 @@ the ground) like this:
 ./target/release/examples/pest_test -i assets/scenes/spheres-differentials-texfilt.pbrt
 ```
 
+### Teapot
+
+The scene can be rendered by simply pointing to another provided input
+file:
+
+```
+./target/release/examples/pest_test -i assets/scenes/teapot-area-light.pbrt
+```
+
+The resulting image is almost identical to the C++ version of PBRT:
+
+![Teapot scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/teapot-area-light_v0.1.12.png)
+
 ### Example .pbrt File
 
-The second provided scene can be parsed but does **not render** (yet):
+The third provided scene can be parsed but does **not render** (yet):
 
 ```
 > ./target/release/examples/pest_test -i assets/scenes/example.pbrt
