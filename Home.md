@@ -108,7 +108,7 @@ The resulting image is almost identical to the C++ version of PBRT:
 
 ### Cornell Box
 
-The scene will later be used for global illumintion, but right now it
+The scene will later be used for global illumination, but right now it
 renders only with direct lighting:
 
 ```
