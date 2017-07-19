@@ -106,9 +106,28 @@ The resulting image is almost identical to the C++ version of PBRT:
 
 ![Teapot scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/teapot-area-light_v0.1.12.png)
 
+### Cornell Box
+
+The scene will later be used for global illumintion, but right now it
+renders only with direct lighting:
+
+```
+./target/release/examples/pest_test -i assets/scenes/cornell_box.pbrt
+```
+
+The resulting image matches the C++ counterpart a hundred percent:
+
+![Cornell Box scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/cornell_box_v0.1.13.png)
+
+```
+imf_diff -d -f pbrt.png pbrt_cpp.png
+pbrt.png pbrt_cpp.png: no differences.
+== "pbrt.png" and "pbrt_cpp.png" are identical
+```
+
 ### Example .pbrt File
 
-The third provided scene can be parsed but does **not render** (yet):
+The forth provided scene can be parsed but does **not render** (yet):
 
 ```
 > ./target/release/examples/pest_test -i assets/scenes/example.pbrt
