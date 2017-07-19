@@ -1,5 +1,43 @@
 # Release Notes
 
+## v0.1.13
+
+Version 0.1.13 can **parse and render** the Cornell Box scene
+correctly (with direct lighting):
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/cornell_box.pbrt
+...
+Writing image "pbrt.png" ...
+done.
+```
+
+![Cornell Box scene rendered via Rust version of
+ PBRT](https://www.janwalter.org/assets/cornell_box_v0.1.13.png)
+
+The scene will **later** be used for **global illumination**.
+
+The resulting image matches the C++ counterpart a hundred percent:
+
+```
+> imf_diff -d -f pbrt.png pbrt_cpp.png
+pbrt.png pbrt_cpp.png: no differences.
+== "pbrt.png" and "pbrt_cpp.png" are identical
+```
+
+The teapot scene matches, after fixing a bug in the
+ZeroTwoSequenceSampler, as well, beside a couple of pixels, probably
+due to the usage of **HDR** [OpenEXR][openexr]) on the C++ side:
+
+```
+> imf_diff -d -f pbrt.png teapot-area-light.png diff.jpg
+differing pixels:	  0.008% (5 of 65536)
+average difference:	  0.907%
+maximum difference:	  0.907%
+Summary: 5 pixels differ slightly.
+== "pbrt.png" and "teapot-area-light.png" are similar
+```
+
 ## v0.1.12
 
 Version 0.1.12 can **parse and render** the teapot scene correctly:
@@ -11,11 +49,13 @@ Writing image "pbrt.png" ...
 done.
 ```
 
-![Teapot scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/teapot-area-light_v0.1.12.png)
+![Teapot scene rendered via Rust version of
+ PBRT](https://www.janwalter.org/assets/teapot-area-light_v0.1.12.png)
 
 If you compare that with the result rendered by the **C++** version of PBRT:
 
-![Original teapot scene rendered via C++ version of PBRT](https://www.janwalter.org/assets/teapot-area-light.png)
+![Original teapot scene rendered via C++ version of
+ PBRT](https://www.janwalter.org/assets/teapot-area-light.png)
 
 You will notice only minor differences. The problem is that we still
 use slightly different setting on the C++ side. I updated the scene
@@ -538,3 +578,4 @@ public functions:
 [docs]: https://www.janwalter.org/doc/rust/pbrt/index.html
 [issue_003]: https://github.com/wahn/rs_pbrt/issues/3
 [pest]: https://github.com/pest-parser/pest
+[openexr]: http://www.openexr.com
