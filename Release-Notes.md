@@ -26,8 +26,8 @@ pbrt.png pbrt_cpp.png: no differences.
 ```
 
 The teapot scene matches, after fixing a bug in the
-ZeroTwoSequenceSampler, as well, beside a couple of pixels, probably
-due to the usage of **HDR** [OpenEXR][openexr]) on the C++ side:
+`ZeroTwoSequenceSampler`, as well, beside a couple of pixels, probably
+due to the usage of **HDR** ([OpenEXR][openexr]) on the C++ side:
 
 ```
 > imf_diff -d -f pbrt.png teapot-area-light.png diff.jpg
