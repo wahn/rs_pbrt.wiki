@@ -128,7 +128,8 @@ pbrt.png pbrt_cpp.png: no differences.
 Without releasing another version there was a [task][issue10] to
 implement ambient occlusion (AO), and here is the resulting image:
 
-![Cornell Box scene rendered via Rust using AO](https://www.janwalter.org/assets/cornell_box_rust_ao.png)
+![Cornell Box scene rendered via Rust using
+ AO](https://www.janwalter.org/assets/cornell_box_pbrt_rust_ao.png)
 
 You have to change the following line to use the `AOIntegrator`:
 
