@@ -125,6 +125,17 @@ pbrt.png pbrt_cpp.png: no differences.
 == "pbrt.png" and "pbrt_cpp.png" are identical
 ```
 
+Without releasing another version there was a [task][issue10] to
+implement ambient occlusion (AO), and here is the resulting image:
+
+![Cornell Box scene rendered via Rust using AO](https://www.janwalter.org/assets/cornell_box_rust_ao.png)
+
+You have to change the following line to use the `AOIntegrator`:
+
+```
+Integrator "ambientocclusion"
+```
+
 ### Example .pbrt File
 
 The forth provided scene can be parsed but does **not render** (yet):
@@ -147,3 +158,4 @@ The scene comes from here:
 http://www.pbrt.org/fileformat-v3.html#example
 
 [pest]: https://github.com/pest-parser/pest
+[issue10]: https://github.com/wahn/rs_pbrt/issues/10
