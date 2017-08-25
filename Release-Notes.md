@@ -1,5 +1,54 @@
 # Release Notes
 
+## v0.2.0
+
+Version 0.2.0 can **parse and render** the Cornell Box scene
+correctly (with **path tracing**):
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/cornell_box.pbrt
+...
+Writing image "pbrt.png" ...
+done.
+```
+
+Low settings render in below 5 seconds:
+
+![Cornell Box scene rendered via Rust version of PBRT using path
+ tracing (low
+ settings)](https://www.janwalter.org/assets/cornell_box_v0.2.0_low.png)
+
+Using higher settings creates a less noisy picture:
+
+![Cornell Box scene rendered via Rust version of PBRT using path
+ tracing (low
+ settings)](https://www.janwalter.org/assets/cornell_box_v0.2.0_high.png)
+
+The changed settings can be seen in the diff output:
+
+```diff
+diff --git a/pbrt/assets/scenes/cornell_box.pbrt b/pbrt/assets/scenes/cornell_box.pbrt
+index fcd79a6..4159b54 100644
+--- a/pbrt/assets/scenes/cornell_box.pbrt
++++ b/pbrt/assets/scenes/cornell_box.pbrt
+@@ -9,8 +9,9 @@ Film "image"
+   "integer yresolution" [ 500 ]
+ ##  "integer outlierrejection_k" [ 10 ]
+ ##Sampler "sobol"
+-Sampler "lowdiscrepancy" "integer pixelsamples" [8]
++Sampler "lowdiscrepancy" "integer pixelsamples" [512]
+ ##PixelFilter "blackmanharris"
++PixelFilter "gaussian" "float xwidth" [2.000000 ] "float ywidth" [2.000000 ]
+ ##SurfaceIntegrator "bidirectional"
+ ##Integrator "directlighting" "integer maxdepth" [10]
+ ##Integrator "ambientocclusion"
+```
+
+It also supports rendering ambient occlusion:
+
+![Cornell Box scene rendered via Rust version of PBRT using ambient
+ occlusion)](https://www.janwalter.org/assets/cornell_box_pbrt_rust_ao.png)
+
 ## v0.1.13
 
 Version 0.1.13 can **parse and render** the Cornell Box scene
