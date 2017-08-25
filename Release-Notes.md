@@ -44,10 +44,16 @@ index fcd79a6..4159b54 100644
  ##Integrator "ambientocclusion"
 ```
 
-It also supports rendering ambient occlusion:
+It also supports rendering ambient occlusion (AO):
 
 ![Cornell Box scene rendered via Rust version of PBRT using ambient
  occlusion)](https://www.janwalter.org/assets/cornell_box_pbrt_rust_ao.png)
+
+You have to change the following line to use the `AOIntegrator`:
+
+```
+Integrator "ambientocclusion"
+```
 
 ## v0.1.13
 
