@@ -134,7 +134,7 @@ Integrator "path"
 ```
 
 For the following picture I also increased the settings **integer
-pixelsamples** and used the Gaussian pixel_filter:
+pixelsamples** and used the Gaussian pixel filter:
 
 ![Cornell Box scene rendered via Rust version of PBRT using path
  tracing (low
