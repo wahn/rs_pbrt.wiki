@@ -108,8 +108,8 @@ The resulting image is almost identical to the C++ version of PBRT:
 
 ### Cornell Box
 
-The scene will later be used for global illumination, but right now it
-renders only with direct lighting:
+The scene will be used for global illumination, but here is how it
+looks like with direct lighting:
 
 ```
 ./target/release/examples/pest_test -i assets/scenes/cornell_box.pbrt
@@ -123,6 +123,39 @@ The resulting image matches the C++ counterpart a hundred percent:
 imf_diff -d -f pbrt.png pbrt_cpp.png
 pbrt.png pbrt_cpp.png: no differences.
 == "pbrt.png" and "pbrt_cpp.png" are identical
+```
+
+To render the same scene with **path tracing** you have to use another
+integrator:
+
+```
+##Integrator "directlighting" "integer maxdepth" [10]
+Integrator "path"
+```
+
+For the following picture I also increased the settings **integer
+pixelsamples** and used the Gaussian pixel_filter:
+
+![Cornell Box scene rendered via Rust version of PBRT using path
+ tracing (low
+ settings)](https://www.janwalter.org/assets/cornell_box_v0.2.0_high.png)
+
+```diff
+diff --git a/pbrt/assets/scenes/cornell_box.pbrt b/pbrt/assets/scenes/cornell_box.pbrt
+index fcd79a6..4159b54 100644
+--- a/pbrt/assets/scenes/cornell_box.pbrt
++++ b/pbrt/assets/scenes/cornell_box.pbrt
+@@ -9,8 +9,9 @@ Film "image"
+   "integer yresolution" [ 500 ]
+ ##  "integer outlierrejection_k" [ 10 ]
+ ##Sampler "sobol"
+-Sampler "lowdiscrepancy" "integer pixelsamples" [8]
++Sampler "lowdiscrepancy" "integer pixelsamples" [512]
+ ##PixelFilter "blackmanharris"
++PixelFilter "gaussian" "float xwidth" [2.000000 ] "float ywidth" [2.000000 ]
+ ##SurfaceIntegrator "bidirectional"
+ ##Integrator "directlighting" "integer maxdepth" [10]
+ ##Integrator "ambientocclusion"
 ```
 
 Without releasing another version there was a [task][issue10] to
