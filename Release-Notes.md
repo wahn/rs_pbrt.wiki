@@ -21,7 +21,7 @@ originally a [Radiance][radiance] scene:
 ![Simple room lit by a single light emitting
  sphere](https://www.janwalter.org/assets/simple_room_cam1_v0.2.1.png)
 
-What's missing in this release is to handle [openexr][OpenEXR] input
+What's missing in this release is to handle [OpenEXR][openexr] input
 textures, which could be used in conjunction with **infinte light**
 sources to simulate the effect of a **sun&sky** shader (which PBRT
 does not implement):
@@ -35,6 +35,12 @@ does not implement):
 
 The original scene uses such an outdoor lighting, which would be
 visible in the reflections of the crystal sphere.
+
+The next new scene includes a **cafe scene** lit by two different set
+of lights:
+
+![Cafe scene - lighting variation
+ one](https://www.janwalter.org/assets/cafe_scene_lights1_v0.2.1.png)
 
 ## v0.2.0
 
