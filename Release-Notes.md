@@ -1,5 +1,20 @@
 # Release Notes
 
+## v0.2.1
+
+I was so focused on getting path tracing working, that I didn't
+realize that the PBRT scene was actually flipped in
+x-direction. Version 0.2.1 can handle **scale transformations**, which
+I use to compensate for that:
+
+```
+Scale -1 1 1 # swap x-axis direction                                                                                                        
+```
+
+![Cornell Box scene rendered via Rust version of PBRT using path
+ tracing (low
+ settings)](https://www.janwalter.org/assets/cornell_box_v0.2.1.png)
+
 ## v0.2.0
 
 Version 0.2.0 can **parse and render** the Cornell Box scene
