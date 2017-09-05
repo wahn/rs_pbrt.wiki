@@ -42,6 +42,9 @@ of lights:
 ![Cafe scene - lighting variation
  one](https://www.janwalter.org/assets/cafe_scene_lights1_v0.2.1.png)
 
+![Cafe scene - lighting variation
+ two](https://www.janwalter.org/assets/cafe_scene_lights2_v0.2.1.png)
+
 ## v0.2.0
 
 Version 0.2.0 can **parse and render** the Cornell Box scene
