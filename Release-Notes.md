@@ -8,12 +8,33 @@ x-direction. Version 0.2.1 can handle **scale transformations**, which
 I use to compensate for that:
 
 ```
-Scale -1 1 1 # swap x-axis direction                                                                                                        
+Scale -1 1 1 # swap x-axis direction
 ```
 
 ![Cornell Box scene rendered via Rust version of PBRT using path
  tracing (low
  settings)](https://www.janwalter.org/assets/cornell_box_v0.2.1.png)
+
+I created also a new test scene, called **simple room**, which was
+originally a [Radiance][radiance] scene:
+
+![Simple room lit by a single light emitting
+ sphere](https://www.janwalter.org/assets/simple_room_cam1_v0.2.1.png)
+
+What's missing in this release is to handle [openexr][OpenEXR] input
+textures, which could be used in conjunction with **infinte light**
+sources to simulate the effect of a **sun&sky** shader (which PBRT
+does not implement):
+
+```
+    LightSource "infinite"
+        "integer samples" [ 4 ]
+        "spectrum L" [ 2.0 2.0 ]
+        "string mapname" "textures/baked_sky.exr"
+```
+
+The original scene uses such an outdoor lighting, which would be
+visible in the reflections of the crystal sphere.
 
 ## v0.2.0
 
@@ -649,3 +670,4 @@ public functions:
 [issue_003]: https://github.com/wahn/rs_pbrt/issues/3
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
+[radiance]: http://radsite.lbl.gov/radiance
