@@ -11,7 +11,34 @@ While trying to render the following **new** scene ...
 created a **stack overflow**. On the [chat on gitter][gitter_pest]
 about [pest][pest] I was told to update to `pest = "^1.0.0-beta"` (and
 `pest_derive = "^1.0.0-beta"`) and it might go away. So, this is
-basically the main change of this release.
+basically the **main change** of this release. The parser (in
+`pest_test`) had to be rewritten.
+
+As you can see in the following image (which was rendered by the C++
+version of [PBRT][pbrt]), we still miss two textures (on the floor and
+the picture on the left wall):
+
+![Art gallery rendered via C++ version of PBRT using direct
+ lighting](https://www.janwalter.org/assets/art_gallery_pbrt_cpp_direct_lighting.png)
+
+I also ran into serious delays after parsing the scene (and before
+rendering start), where an acceleration structure is build. So I will
+focus on solving those problems in the next release. I assume that I
+need to implement the counterpart to the folowing C++ class, which
+deals with memory allocation:
+
+```
+> rg -tcpp "MemoryArena \{" ~/git/github/pbrt-v3/src -B 4 -A 3
+/usr/people/jan/git/github/pbrt-v3/src/core/memory.h
+58-class
+59-#ifdef PBRT_HAVE_ALIGNAS
+60-alignas(PBRT_L1_CACHE_LINE_SIZE)
+61-#endif // PBRT_HAVE_ALIGNAS
+62:    MemoryArena {
+63-  public:
+64-    // MemoryArena Public Methods
+65-    MemoryArena(size_t blockSize = 262144) : blockSize(blockSize) {}
+```
 
 ## v0.2.1
 
