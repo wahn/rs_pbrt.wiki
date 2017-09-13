@@ -58,13 +58,7 @@ Options:
 ## Parser
 
 The second executable can parse a scene description via the
-[pest][pest] crate and has to be compiled with **Rust nightly**:
-
-```
-rustup install nightly
-rustup default nightly
-cargo test --release
-```
+[pest][pest] crate:
 
 ```
 ./target/release/examples/pest_test -h
