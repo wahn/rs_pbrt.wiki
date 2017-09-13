@@ -12,20 +12,12 @@ The library is kept in a **single file** (called **src/lib.rs**), an
 **example directory** contains several example files using the
 library.
 
-**Warning:** If you want to compile the **pest_test** executable you
-  need to download and compile with **Rust nightly**:
+**Warning:** Currently you need to download and compile with **Rust
+  nightly**:
 
 ```
 rustup install nightly
 rustup default nightly
-```
-
-You can compile with **Rust stable** if you remove the
-**pest_test.rs** file before compilation:
-
-```
-rm examples/pest_test.rs
-rustup default stable
 cargo test --release
 ```
 
