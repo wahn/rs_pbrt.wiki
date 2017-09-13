@@ -101,9 +101,13 @@ looks like with direct lighting:
 ./target/release/examples/pest_test -i assets/scenes/cornell_box.pbrt
 ```
 
+```
+Integrator "directlighting" "integer maxdepth" [10]
+```
+
 The resulting image matches the C++ counterpart a hundred percent:
 
-![Cornell Box scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/cornell_box_v0.1.13.png)
+![Cornell Box scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/cornell_box_rust_direct_lighting.png)
 
 ```
 imf_diff -d -f pbrt.png pbrt_cpp.png
@@ -115,7 +119,6 @@ To render the same scene with **path tracing** you have to use another
 integrator:
 
 ```
-##Integrator "directlighting" "integer maxdepth" [10]
 Integrator "path"
 ```
 
@@ -124,7 +127,7 @@ pixelsamples** and used the Gaussian pixel filter:
 
 ![Cornell Box scene rendered via Rust version of PBRT using path
  tracing (low
- settings)](https://www.janwalter.org/assets/cornell_box_v0.2.0_high.png)
+ settings)](https://www.janwalter.org/assets/cornell_box_v0.2.1.png)
 
 ```diff
 diff --git a/pbrt/assets/scenes/cornell_box.pbrt b/pbrt/assets/scenes/cornell_box.pbrt
