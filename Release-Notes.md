@@ -22,12 +22,12 @@ the picture on the left wall):
  lighting](https://www.janwalter.org/assets/art_gallery_pbrt_cpp_direct_lighting.png)
 
 I also ran into serious delays after parsing the scene (and before
-rendering start), where an acceleration structure is build. So I will
+rendering starts), where an acceleration structure is build. So I will
 focus on solving those problems in the next release. I assume that I
 need to implement the counterpart to the folowing C++ class, which
 deals with memory allocation:
 
-```
+```shell
 > rg -tcpp "MemoryArena \{" ~/git/github/pbrt-v3/src -B 4 -A 3
 /usr/people/jan/git/github/pbrt-v3/src/core/memory.h
 58-class
