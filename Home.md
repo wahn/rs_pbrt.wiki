@@ -90,7 +90,7 @@ file:
 
 The resulting image is almost identical to the C++ version of PBRT:
 
-![Teapot scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/teapot-area-light_v0.1.12.png)
+![Teapot scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/teapot-area-light.png)
 
 ### Cornell Box
 
