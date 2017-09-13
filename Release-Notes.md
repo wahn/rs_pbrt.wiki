@@ -1,5 +1,18 @@
 # Release Notes
 
+## v0.2.2
+
+While trying to render the following **new** scene ...
+
+![Art gallery rendered via Rust version of PBRT using direct
+ lighting](https://www.janwalter.org/assets/art_gallery_pbrt_rust_direct_lighting.png)
+
+... I ran into problems with the parser. The scene seemed to big and
+created a **stack overflow**. On the [chat on gitter][gitter_pest]
+about [pest][pest] I was told to update to `pest = "^1.0.0-beta"` (and
+`pest_derive = "^1.0.0-beta"`) and it might go away. So, this is
+basically the main change of this release.
+
 ## v0.2.1
 
 I was so focused on getting path tracing working, that I didn't
@@ -680,3 +693,4 @@ public functions:
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [radiance]: http://radsite.lbl.gov/radiance
+[gitter_pest]: https://gitter.im/dragostis/pest
