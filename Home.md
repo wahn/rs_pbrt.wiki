@@ -107,7 +107,8 @@ Integrator "directlighting" "integer maxdepth" [10]
 
 The resulting image matches the C++ counterpart a hundred percent:
 
-![Cornell Box scene rendered via Rust version of PBRT](https://www.janwalter.org/assets/cornell_box_rust_direct_lighting.png)
+![Cornell Box scene rendered via Rust version of
+ PBRT](https://www.janwalter.org/assets/cornell_box_pbrt_rust_direct_lighting.png)
 
 ```
 imf_diff -d -f pbrt.png pbrt_cpp.png
