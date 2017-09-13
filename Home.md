@@ -131,21 +131,19 @@ pixelsamples** and used the Gaussian pixel filter:
  settings)](https://www.janwalter.org/assets/cornell_box_v0.2.1.png)
 
 ```diff
-diff --git a/pbrt/assets/scenes/cornell_box.pbrt b/pbrt/assets/scenes/cornell_box.pbrt
-index fcd79a6..4159b54 100644
---- a/pbrt/assets/scenes/cornell_box.pbrt
-+++ b/pbrt/assets/scenes/cornell_box.pbrt
-@@ -9,8 +9,9 @@ Film "image"
+diff --git a/assets/scenes/cornell_box.pbrt b/assets/scenes/cornell_box.pbrt
+index 9ec3516..fe25b0e 100644
+--- a/assets/scenes/cornell_box.pbrt
++++ b/assets/scenes/cornell_box.pbrt
+@@ -10,7 +10,7 @@ Film "image"
    "integer yresolution" [ 500 ]
  ##  "integer outlierrejection_k" [ 10 ]
  ##Sampler "sobol"
 -Sampler "lowdiscrepancy" "integer pixelsamples" [8]
 +Sampler "lowdiscrepancy" "integer pixelsamples" [512]
  ##PixelFilter "blackmanharris"
-+PixelFilter "gaussian" "float xwidth" [2.000000 ] "float ywidth" [2.000000 ]
  ##SurfaceIntegrator "bidirectional"
  ##Integrator "directlighting" "integer maxdepth" [10]
- ##Integrator "ambientocclusion"
 ```
 
 Without releasing another version there was a [task][issue10] to
