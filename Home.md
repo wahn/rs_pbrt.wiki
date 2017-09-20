@@ -166,12 +166,38 @@ Integrator "ambientocclusion"
 done.
 ```
 
+![Simple rendered via Rust using path
+ tracing](https://www.janwalter.org/assets/simple_room_cam1_v0.2.1.png)
+
 This scene is also available for various other renderers:
 
 https://github.com/wahn/export_multi/tree/master/01_simple_room
 
-![Simple rendered via Rust using path
- tracing](https://www.janwalter.org/assets/simple_room_cam1_v0.2.1.png)
+### Cafe scene
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/cafe_scene1.pbrt
+...
+done.
+```
+
+![Cafe scene rendered via Rust using path
+ tracing](https://www.janwalter.org/assets/cafe_scene_lights1_v0.2.1.png)
+
+or
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/cafe_scene2.pbrt
+...
+done.
+```
+
+![Variation of the cafe scene rendered via Rust using path
+ tracing](https://www.janwalter.org/assets/cafe_scene_lights2_v0.2.1.png)
+
+This scene is also available for various other renderers:
+
+https://github.com/wahn/export_multi/tree/master/02_cafe_scene
 
 ### Example .pbrt File
 
