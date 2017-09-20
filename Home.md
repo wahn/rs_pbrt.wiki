@@ -166,6 +166,10 @@ Integrator "ambientocclusion"
 done.
 ```
 
+This scene is also available for various other renderers:
+
+https://github.com/wahn/export_multi/tree/master/01_simple_room
+
 ![Simple rendered via Rust using path
  tracing](https://www.janwalter.org/assets/simple_room_cam1_v0.2.1.png)
 
