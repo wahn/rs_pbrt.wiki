@@ -201,8 +201,8 @@ https://github.com/wahn/export_multi/tree/master/02_cafe_scene
 
 ### Art Gallery
 
-The scene is quiet big, you have to gunzip it first (via `gunzip
-art_gallery.pbrt.gz`).
+The scene is quiet big, you have to gunzip it first (via '`gunzip
+art_gallery.pbrt.gz`').
 
 ```
 > ./target/release/examples/pest_test -i assets/scenes/art_gallery.pbrt
@@ -217,6 +217,27 @@ This scene was rendered using direct lighting (no global illumination)
 and is also available for various other renderers:
 
 https://github.com/wahn/export_multi/tree/master/03_art_gallery
+
+### Conference Room
+
+The scene is quiet big, you have to gunzip it first (via '`gunzip
+conference_room.pbrt.gz`').
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/conference_room.pbrt
+...
+done.
+```
+
+![Conference Room rendered via Rust using path
+tracing](https://www.janwalter.org/assets/conference_room_pbrt_rust_current.png)
+
+This scene is also available for various other renderers:
+
+https://github.com/wahn/export_multi/tree/master/04_conference_room
+
+There is [blog post][conference-room] showing different camera
+perspectives of the same scene.
 
 ### Example .pbrt File
 
@@ -239,5 +260,6 @@ The scene comes from here:
 
 http://www.pbrt.org/fileformat-v3.html#example
 
-[pest]: https://github.com/pest-parser/pest
-[issue10]: https://github.com/wahn/rs_pbrt/issues/10
+[pest]:            https://github.com/pest-parser/pest
+[issue10]:         https://github.com/wahn/rs_pbrt/issues/10
+[conference-room]: https://www.janwalter.org/jekyll/rendering/pbrt/2017/09/14/conference-room-pbrt.html
