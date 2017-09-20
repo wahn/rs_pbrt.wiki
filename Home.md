@@ -166,7 +166,7 @@ Integrator "ambientocclusion"
 done.
 ```
 
-![Simple rendered via Rust using path
+![Simple room rendered via Rust using path
  tracing](https://www.janwalter.org/assets/simple_room_cam1_v0.2.1.png)
 
 This scene is also available for various other renderers:
@@ -198,6 +198,25 @@ done.
 This scene is also available for various other renderers:
 
 https://github.com/wahn/export_multi/tree/master/02_cafe_scene
+
+### Art Gallery
+
+The scene is quiet big, you have to gunzip it first (via `gunzip
+art_gallery.pbrt.gz`).
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/art_gallery.pbrt
+...
+done.
+```
+
+![Art gallery rendered via Rust using direct
+lighting](https://www.janwalter.org/assets/art_gallery_pbrt_rust_direct_lighting.png)
+
+This scene was rendered using direct lighting (no global illumination)
+and is also available for various other renderers:
+
+https://github.com/wahn/export_multi/tree/master/03_art_gallery
 
 ### Example .pbrt File
 
