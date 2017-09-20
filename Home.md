@@ -158,6 +158,17 @@ You have to change the following line to use the `AOIntegrator`:
 Integrator "ambientocclusion"
 ```
 
+### Simple room
+
+```
+> ./target/release/examples/pest_test -i assets/scenes/simple_room.pbrt
+...
+done.
+```
+
+![Simple rendered via Rust using path
+ tracing](https://www.janwalter.org/assets/simple_room_cam1_v0.2.1.png)
+
 ### Example .pbrt File
 
 The forth provided scene can be parsed but does **not render** (yet):
