@@ -1,5 +1,13 @@
 # Release Notes
 
+## v0.2.3
+
+As mentioned in the last release I ran into a major **bottleneck**
+regarding building the [BVH][bvh] recursively. This releases fixes the
+problem. The art gallery scene builds it's BVH now in approx. 2
+seconds (as opposed to 17 **minutes** before). All the details can be
+found [here][profiling].
+
 ## v0.2.2
 
 While trying to render the following **new** scene ...
@@ -721,3 +729,5 @@ public functions:
 [openexr]: http://www.openexr.com
 [radiance]: http://radsite.lbl.gov/radiance
 [gitter_pest]: https://gitter.im/dragostis/pest
+[bvh]: https://en.wikipedia.org/wiki/Bounding_volume_hierarchy
+[profiling]: https://users.rust-lang.org/t/profilers-and-how-to-interprete-results-on-recursive-functions/13222
