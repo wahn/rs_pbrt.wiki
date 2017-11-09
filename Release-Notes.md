@@ -9,6 +9,17 @@ The **main features** are:
 3. We do support basic motion blur. See [issue #24][issue_024].
 4. We allow to specify the number of threads on the command line.
 
+```shell
+> ./target/release/examples/pest_test -h
+Usage: ./target/release/examples/pest_test [options]
+
+Options:
+    -h, --help          print this help menu
+    -i FILE             parse an input file
+    -t, --nthreads NUM  use specified number of threads for rendering
+    -v, --version       print version number
+```
+
 As a consequence we rely on the [openexr crate][openexr_crate]
 now. This complicates cross platform development and continuous
 integration via Travis CI. Therefore I would like to replace it by
