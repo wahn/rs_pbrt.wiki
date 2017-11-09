@@ -9,6 +9,9 @@ The **main features** are:
 3. We do support basic motion blur. See [issue #24][issue_024].
 4. We allow to specify the number of threads on the command line.
 
+![Three textured spheres and motion
+blur.](https://www.janwalter.org/assets/pbrt_rust_mblur_v0.2.4.png)
+
 ```shell
 > ./target/release/examples/pest_test -h
 Usage: ./target/release/examples/pest_test [options]
