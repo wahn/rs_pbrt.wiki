@@ -33,6 +33,94 @@ pub fn round_up_pow2_64(v: i64) -> i64
 pub fn quat_dot_quat(q1: Quaternion, q2: Quaternion) -> Float
 ```
 
+New operators:
+
+```shell
+< impl PartialEq for Matrix4x4 {
+< impl PartialEq for Transform {
+< impl Add for Interval {
+< impl Mul for Interval {
+< impl Add for Quaternion {
+```
+
+New implementors (of a trait):
+
+```shell
+< impl Primitive for TransformedPrimitive {
+< impl Primitive for BVHAccel {
+< impl Light for InfiniteAreaLight {
+```
+
+New member functions (of an already existing struct):
+
+```shell
+> rg -B 19 -trust "fn corner"
+src/lib.rs
+2406-impl<T> Bounds3<T> {
+...
+2425:    pub fn corner(&self, corner: u8) -> Point3<T>
+
+> rg -B 59 -trust "fn is_identity"
+src/lib.rs
+2873-impl Transform {
+...
+2932:    pub fn is_identity(&self) -> bool {
+
+> rg -B 1 -trust "fn eval\("
+src/lib.rs
+3526-impl DerivativeTerm {
+3527:    pub fn eval(&self, p: Point3f) -> Float {
+
+> rg -B 833 -trust "fn interpolate"
+src/lib.rs
+3550-impl AnimatedTransform {
+...
+4383:    pub fn interpolate(&self, time: Float, t: &mut Transform) {
+
+> rg -B 883 -trust "fn motion_bounds"
+3550-impl AnimatedTransform {
+...
+4433:    pub fn motion_bounds(&self, b: Bounds3f) -> Bounds3f {
+
+> rg -B 50 -trust "fn to_transform"
+src/lib.rs
+4628-impl Quaternion {
+...
+4678:    pub fn to_transform(&self) -> Transform {
+
+> rg -trust "impl MipMap"
+src/lib.rs
+9931:impl MipMap {
+...
+10058:    pub fn width(&self) -> i32 {
+...
+10061:    pub fn height(&self) -> i32 {
+...
+10088:    pub fn lookup_pnt_flt(&self, st: &Point2f, width: Float) -> Spectrum {
+...
+10104:    pub fn lookup_pnt_vec_vec(&self, st: &Point2f, dst0: &mut Vector2f, dst1: &mut Vector2f) -> Spectrum {
+
+> rg -trust "impl Distribution1D"
+src/lib.rs
+11137:impl Distribution1D {
+...
+11164:    pub fn count(&self) -> usize {
+11167:    pub fn sample_continuous(&self, u: Float, pdf: Option<&mut Float>, off: Option<&mut usize>) -> Float {
+
+> rg -trust "impl Distribution2D"
+src/lib.rs
+11251:impl Distribution2D {
+...
+11270:    pub fn sample_continuous(&self, u: &Point2f, pdf: &mut Float) -> Point2f {
+...
+11281:    pub fn pdf(&self, p: &Point2f) -> Float {
+
+> rg -A 1 -trust "impl TransformSet"
+src/lib.rs
+12781:impl TransformSet {
+12782-    pub fn is_animated(&self) -> bool {
+```
+
 ## v0.2.3
 
 As mentioned in the last release I ran into a major **bottleneck**
