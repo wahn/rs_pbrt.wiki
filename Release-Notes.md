@@ -148,6 +148,32 @@ src/lib.rs
 12782-    pub fn is_animated(&self) -> bool {
 ```
 
+Version 0.2.4 keeps the library in a single file with **13280** lines
+of code:
+
+```
+> wc lib.rs 
+ 13280  58238 504946 lib.rs
+```
+
+The first **857** lines are mainly used to create parts of the
+[documentation][docs] and **example code** mentioned there. More
+examples are kept in a subdirectory (called **examples**) and the one
+file used to render the image above is called
+**pest_test.rs**. Version 0.2.4 consists of **86** public **structs**,
+**6 enums**, **16 traits**, and **110** public functions:
+
+```
+> grep "^pub struct" lib.rs | wc
+     86     345    2333
+> grep "^pub enum" lib.rs | wc
+      6      24     136
+> grep "^pub trait" lib.rs | wc
+     16      65     374
+> grep "^pub fn" lib.rs | wc
+    110     880    6228
+```
+
 ## v0.2.3
 
 As mentioned in the last release I ran into a major **bottleneck**
