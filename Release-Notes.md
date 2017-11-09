@@ -2,6 +2,19 @@
 
 ## v0.2.4
 
+The **main features** are:
+
+1. We have an **InfiniteAreaLight** now. See [issue #20][issue_020].
+2. We had to be able to read a HDR image for image based lighting.
+3. We do support basic motion blur. See [issue #24][issue_024].
+4. We allow to specify the number of threads on the command line.
+
+As a consequence we rely on the [openexr crate][openexr_crate]
+now. This complicates cross platform development and continuous
+integration via Travis CI. Therefore I would like to replace it by
+using [Radiance HDR][image_hdr] image supported by the [image
+crate][image_crate].
+
 Added new structs:
 
 ```shell
@@ -846,9 +859,14 @@ public functions:
 [org_pic]: https://www.janwalter.org/assets/spheres-differentials-texfilt.png
 [docs]: https://www.janwalter.org/doc/rust/pbrt/index.html
 [issue_003]: https://github.com/wahn/rs_pbrt/issues/3
+[issue_020]: https://github.com/wahn/rs_pbrt/issues/20
+[issue_024]: https://github.com/wahn/rs_pbrt/issues/24
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
+[openexr_crate]: https://crates.io/crates/openexr
 [radiance]: http://radsite.lbl.gov/radiance
 [gitter_pest]: https://gitter.im/dragostis/pest
 [bvh]: https://en.wikipedia.org/wiki/Bounding_volume_hierarchy
 [profiling]: https://users.rust-lang.org/t/profilers-and-how-to-interprete-results-on-recursive-functions/13222
+[image_hdr]: https://docs.rs/image/0.17.0/image/hdr/index.html
+[image_crate]: https://crates.io/crates/image
