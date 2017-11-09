@@ -1,5 +1,17 @@
 # Release Notes
 
+## v0.2.4
+
+Added new structs:
+
+```shell
+pub struct Interval
+pub struct TransformedPrimitive
+pub struct ResampleWeight
+pub struct InfiniteAreaLight
+pub struct Distribution2D
+```
+
 ## v0.2.3
 
 As mentioned in the last release I ran into a major **bottleneck**
