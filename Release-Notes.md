@@ -12,6 +12,18 @@ pub struct InfiniteAreaLight
 pub struct Distribution2D
 ```
 
+New functions:
+
+```shell
+pub fn spherical_theta(v: &Vector3f) -> Float {
+pub fn spherical_phi(v: &Vector3f) -> Float {
+pub fn interval_sin(i: Interval) -> Interval {
+pub fn interval_cos(i: Interval) -> Interval {
+pub fn interval_find_zeros(c1: Float, ... , depth: usize) {
+pub fn quat_slerp(t: Float, q1: Quaternion, q2: Quaternion) -> Quaternion {
+pub fn lanczos(x: Float, tau: Float) -> Float {
+```
+
 ## v0.2.3
 
 As mentioned in the last release I ran into a major **bottleneck**
