@@ -70,6 +70,54 @@ traits**, and **117** public **functions**:
     117     955    8752
 ```
 
+Here are the traits:
+
+```shell
+> rg -trust "^pub trait" 
+textures/mod.rs
+15:pub trait TextureMapping2D {
+75:pub trait Texture<T> {
+
+materials/mod.rs
+14:pub trait Material {
+
+shapes/mod.rs
+241:pub trait Shape {
+
+filters/mod.rs
+90:pub trait Filter {
+
+core/microfacet.rs
+12:pub trait MicrofacetDistribution {
+
+core/interaction.rs
+29:pub trait Interaction {
+
+core/lightdistrib.rs
+17:pub trait LightDistribution {
+
+core/primitive.rs
+16:pub trait Primitive {
+
+core/light.rs
+17:pub trait Light {
+67:pub trait AreaLight: Light {
+
+core/camera.rs
+10:pub trait Camera {
+
+core/sampler.rs
+8:pub trait Sampler: SamplerClone {
+22:pub trait SamplerClone {
+
+core/reflection.rs
+240:pub trait Bxdf {
+262:pub trait Fresnel {
+
+core/integrator.rs
+20:pub trait SamplerIntegrator {
+```
+
 ## v0.2.4
 
 The **main features** are:
