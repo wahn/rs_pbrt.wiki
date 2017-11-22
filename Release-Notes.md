@@ -5,8 +5,8 @@
 1. We can build with or without [OpenEXR][openexr] now.
 2. Via the `image::hdr` crate/module we can use [HDR][hdr] images.
 3. The single *lib.rs* file was split into many files and folders.
-4. Implemented two new **samplers**: **HaltonSampler** and
-   **SobolSampler**.
+4. Implemented two new **samplers**: `HaltonSampler` and
+   `SobolSampler`.
 
 To compile **without** OpenEXR you can use this command line:
 
@@ -14,7 +14,7 @@ To compile **without** OpenEXR you can use this command line:
 cargo test --release --no-default-features
 ```
 
-The test scene for motion blur uses a [Radiance][radiance]' HDR file
+The test scene for motion blur uses a [Radiance][radiance] HDR file
 now:
 
 ```diff
@@ -26,6 +26,33 @@ The conversion from OpenEXR to HDR can be done within [Blender][blender].
 
 The [documentation][docs] is now more structured (using **modules**,
 and splitting the **core** into **sub-modules**).
+
+### ZeroTwoSequenceSampler
+
+```diff
++Sampler "lowdiscrepancy" "integer pixelsamples" [8]
+```
+
+![Using the "lowdiscrepancy" or "02sequence"
+sampler.](https://www.janwalter.org/assets/pbrt_rust_sampler_lowdiscrepancy_v0.2.5.png)
+
+### HaltonSampler
+
+```diff
++Sampler "halton" "integer pixelsamples" [8]
+```
+
+![Using the "halton"
+sampler.](https://www.janwalter.org/assets/pbrt_rust_sampler_halton_v0.2.5.png)
+
+### SobolSampler
+
+```diff
++Sampler "sobol" "integer pixelsamples" [8]
+```
+
+![Using the "sobol"
+sampler.](https://www.janwalter.org/assets/pbrt_rust_sampler_sobol_v0.2.5.png)
 
 ## v0.2.4
 
