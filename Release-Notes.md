@@ -1,5 +1,32 @@
 # Release Notes
 
+## v0.2.5
+
+1. We can build with or without [OpenEXR][openexr] now.
+2. Via the image::hdr crate/module we can use HDR images.
+3. The single *lib.rs* file was split into many files and folders.
+4. Implemented two new **samplers**: **HaltonSampler** and
+   **SobolSampler**.
+
+To compile **without** OpenEXR you can use this command line:
+
+```shell
+cargo test --release --no-default-features
+```
+
+The test scene for motion blur uses a [Radiance][radiance]' HDR file
+now:
+
+```diff
+-LightSource "infinite" "string mapname" ["textures/skylight-day.exr"]
++LightSource "infinite" "string mapname" ["textures/skylight-day.hdr"]
+```
+
+The conversion from OpenEXR to HDR can be done within [Blender][blender].
+
+The [documentation][docs] is now more structured (using **modules**,
+and splitting the **core** into **sub-modules**).
+
 ## v0.2.4
 
 The **main features** are:
@@ -910,3 +937,5 @@ public functions:
 [profiling]: https://users.rust-lang.org/t/profilers-and-how-to-interprete-results-on-recursive-functions/13222
 [image_hdr]: https://docs.rs/image/0.17.0/image/hdr/index.html
 [image_crate]: https://crates.io/crates/image
+[blender]: https://www.blender.org
+[radiance]: http://radsite.lbl.gov/radiance
