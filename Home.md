@@ -8,9 +8,9 @@ https://www.janwalter.org/doc/rust/pbrt/index.html
 
 # Current Status
 
-The library is kept in a **single file** (called **src/lib.rs**), an
-**example directory** contains several example files using the
-library.
+The library is kept in a **several files** and sub-folders (in the
+**src/** directory), an **example directory** contains several example
+files using the library.
 
 **Warning:** Currently you need to download and compile with **Rust
   nightly**:
