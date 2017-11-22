@@ -3,7 +3,7 @@
 ## v0.2.5
 
 1. We can build with or without [OpenEXR][openexr] now.
-2. Via the image::hdr crate/module we can use HDR images.
+2. Via the `image::hdr` crate/module we can use [HDR][hdr] images.
 3. The single *lib.rs* file was split into many files and folders.
 4. Implemented two new **samplers**: **HaltonSampler** and
    **SobolSampler**.
@@ -938,4 +938,5 @@ public functions:
 [image_hdr]: https://docs.rs/image/0.17.0/image/hdr/index.html
 [image_crate]: https://crates.io/crates/image
 [blender]: https://www.blender.org
+[hdr]: https://en.wikipedia.org/wiki/RGBE_image_format
 [radiance]: http://radsite.lbl.gov/radiance
