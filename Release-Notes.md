@@ -54,6 +54,22 @@ sampler.](https://www.janwalter.org/assets/pbrt_rust_sampler_halton_v0.2.5.png)
 ![Using the "sobol"
 sampler.](https://www.janwalter.org/assets/pbrt_rust_sampler_sobol_v0.2.5.png)
 
+Version 0.2.5 consists of **88** public **structs**, **6 enums**, **17
+traits**, and **117** public **functions**:
+
+```shell
+> pwd
+/mill3d/users/jan/git/github/rs_pbrt/src
+> rg -trust "^pub struct" | wc
+     88     353    3927
+> rg -trust "^pub enum" | wc
+      6      24     251
+> rg -trust "^pub trait" | wc
+     17      70     701
+> rg -trust "^pub fn" | wc
+    117     955    8752
+```
+
 ## v0.2.4
 
 The **main features** are:
@@ -215,7 +231,7 @@ The first **857** lines are mainly used to create parts of the
 examples are kept in a subdirectory (called **examples**) and the one
 file used to render the image above is called
 **pest_test.rs**. Version 0.2.4 consists of **86** public **structs**,
-**6 enums**, **16 traits**, and **110** public functions:
+**6 enums**, **16 traits**, and **110** public ""functions"":
 
 ```
 > grep "^pub struct" lib.rs | wc
@@ -678,7 +694,7 @@ The first **613** lines are mainly used to create parts of the
 examples are kept in a subdirectory (called **examples**).
 
 Version 0.1.8 consists of **73** public **structs**, **6 enums**, **12
-traits**, and **86** public functions:
+traits**, and **86** public ""functions"":
 
 ```
 > grep "^pub struct" lib.rs | wc
@@ -936,7 +952,7 @@ examples are kept in a subdirectory (called **examples**) and the one
 file used to render the image above is called
 **pbrt_spheres_differentials_texfilt.rs**. Version 0.1.0 consists of
 **51** public **structs**, **5 enums**, **5 traits**, and **61**
-public functions:
+public **functions**:
 
 ```
 > grep "^pub struct" lib.rs | wc
