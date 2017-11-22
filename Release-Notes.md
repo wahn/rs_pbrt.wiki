@@ -70,7 +70,7 @@ traits**, and **117** public **functions**:
     117     955    8752
 ```
 
-Here are the traits:
+Here are the **traits**:
 
 ```shell
 > rg -trust "^pub trait" 
@@ -116,6 +116,13 @@ core/reflection.rs
 
 core/integrator.rs
 20:pub trait SamplerIntegrator {
+```
+
+The `rg` (or `ripgrep` executable) comes from the [ripgrep][ripgrep]
+GitHub repository, but can be installed via `cargo`:
+
+```shell
+> cargo install ripgrep
 ```
 
 ## v0.2.4
@@ -1031,3 +1038,4 @@ public **functions**:
 [blender]: https://www.blender.org
 [hdr]: https://en.wikipedia.org/wiki/RGBE_image_format
 [radiance]: http://radsite.lbl.gov/radiance
+[ripgrep]: https://github.com/BurntSushi/ripgrep
