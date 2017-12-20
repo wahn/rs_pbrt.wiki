@@ -1,5 +1,39 @@
 # Release Notes
 
+## v0.2.6
+
+1. Created and solved [issue #27][issue_027] for using [PLY][ply]
+   files.
+2. Fix a bug in `ParamSet::copy_from(...)` to deal with boolean
+   parameters (see [issue #28][issue_028]).
+3. New test scene for bi-directional path-tracing (see [issue
+   #29][issue_029]).
+4. Implemented and tested the `RandomSampler` (see [issue
+   #26][issue_026]).
+5. New test scene for [depth of field][dof].
+6. New material `MetalMaterial` (see [issue #30][issue_030]).
+7. Implemented [depth of field][dof] (see [issue #31][issue_031]).
+8. Building without OpenEXR on [Travis CI][travis].
+9. Add images and more text to the [documentation][docs].
+10. Allow blackbody param type (see [issue #32][issue_032]).
+11. Implement MixMaterial with the help of ScaledBxDF (see [issue
+    #33][issue_033]).
+
+### Depth of Field
+
+![Test scene for depth of
+field](https://www.janwalter.org/assets/pbrt_rust_yeahright.png)
+
+### Multiple Importance Sampling
+
+![Test scene for multiple importance
+sampling](https://www.janwalter.org/assets/pbrt_rust_veach-mis.png)
+
+### Updated/New Scene from the PBRT Input File Documentation
+
+![Updated/new scene from the PBRT input file
+documentation](https://www.janwalter.org/assets/pbrt_rust_example.png)
+
 ## v0.2.5
 
 1. We can build with or without [OpenEXR][openexr] now.
@@ -1026,6 +1060,14 @@ public **functions**:
 [issue_003]: https://github.com/wahn/rs_pbrt/issues/3
 [issue_020]: https://github.com/wahn/rs_pbrt/issues/20
 [issue_024]: https://github.com/wahn/rs_pbrt/issues/24
+[issue_026]: https://github.com/wahn/rs_pbrt/issues/26
+[issue_027]: https://github.com/wahn/rs_pbrt/issues/27
+[issue_028]: https://github.com/wahn/rs_pbrt/issues/28
+[issue_029]: https://github.com/wahn/rs_pbrt/issues/29
+[issue_030]: https://github.com/wahn/rs_pbrt/issues/30
+[issue_031]: https://github.com/wahn/rs_pbrt/issues/31
+[issue_032]: https://github.com/wahn/rs_pbrt/issues/32
+[issue_033]: https://github.com/wahn/rs_pbrt/issues/33
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [openexr_crate]: https://crates.io/crates/openexr
@@ -1039,3 +1081,7 @@ public **functions**:
 [hdr]: https://en.wikipedia.org/wiki/RGBE_image_format
 [radiance]: http://radsite.lbl.gov/radiance
 [ripgrep]: https://github.com/BurntSushi/ripgrep
+[ply]: https://en.wikipedia.org/wiki/PLY_(file_format)
+[dof]: https://en.wikipedia.org/wiki/Depth_of_field
+[mis]: http://blog.yiningkarlli.com/2015/02/multiple-importance-sampling.html
+[travis]: https://travis-ci.org/wahn/rs_pbrt/builds
