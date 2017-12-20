@@ -27,7 +27,7 @@ field](https://www.janwalter.org/assets/pbrt_rust_yeahright.png)
 ### Multiple Importance Sampling
 
 ![Test scene for multiple importance
-sampling](https://www.janwalter.org/assets/pbrt_rust_veach-mis.pn)
+sampling](https://www.janwalter.org/assets/pbrt_rust_veach-mis.png)
 
 ### Updated/New Scene from the PBRT Input File Documentation
 
