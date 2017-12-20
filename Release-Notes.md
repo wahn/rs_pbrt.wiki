@@ -16,7 +16,7 @@
 8. Building without OpenEXR on [Travis CI][travis].
 9. Add images and more text to the [documentation][docs].
 10. Allow blackbody param type (see [issue #32][issue_032]).
-11. Implement MixMaterial with the help of ScaledBxDF (see [issue
+11. Implement `MixMaterial` with the help of ScaledBxDF (see [issue
     #33][issue_033]).
 
 ### Depth of Field
@@ -27,7 +27,7 @@ field](https://www.janwalter.org/assets/pbrt_rust_yeahright.png)
 ### Multiple Importance Sampling
 
 ![Test scene for multiple importance
-sampling](https://www.janwalter.org/assets/pbrt_rust_veach-mis.png)
+sampling](https://www.janwalter.org/assets/pbrt_rust_veach-mis.pn)
 
 ### Updated/New Scene from the PBRT Input File Documentation
 
