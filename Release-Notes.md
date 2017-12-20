@@ -34,6 +34,11 @@ sampling](https://www.janwalter.org/assets/pbrt_rust_veach-mis.png)
 ![Updated/new scene from the PBRT input file
 documentation](https://www.janwalter.org/assets/pbrt_rust_example.png)
 
+## Breakfast Test Scene
+
+![New Breakfast Test
+Scene](https://www.janwalter.org/assets/pbrt_rust_breakfast_daylight.png)
+
 ## v0.2.5
 
 1. We can build with or without [OpenEXR][openexr] now.
