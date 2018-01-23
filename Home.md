@@ -8,9 +8,9 @@ https://www.janwalter.org/doc/rust/pbrt/index.html
 
 # Current Status
 
-The library is kept in a **several files** and sub-folders (in the
-**src directory**), an **example directory** contains several example
-files using the library.
+The library is kept in **several files** and sub-folders (in the **src
+directory**), an **example directory** contains several example files
+using the library.
 
 **Warning:** Currently you need to download and compile with **Rust
   nightly**:
@@ -241,20 +241,14 @@ perspectives of the same scene.
 
 ### Example .pbrt File
 
-The forth provided scene can be parsed but does **not render** (yet):
-
 ```
 > ./target/release/examples/pest_test -i assets/scenes/example.pbrt
 ...
-do something with created tokens ...
-...
-TODO: UVMapping2D
-...
-TODO: CreateDiskShape
-...
-WorldEnd
 done.
 ```
+
+![Example of a pbrt file from
+pbrt.org](https://www.janwalter.org/assets/pbrt_rust_example.png)
 
 The scene comes from here:
 
