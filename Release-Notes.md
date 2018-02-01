@@ -2,16 +2,16 @@
 
 ## v0.2.7
 
-1. Implemented SubstrateMaterial [issue #34][issue_034].
-2. Taking ReverseOrientation in a .pbrt scene into account.
-3. Fix a problem for InfiniteAreaLight and HDR images.
+1. Implemented `SubstrateMaterial` [issue #34][issue_034].
+2. Taking `ReverseOrientation` in a .pbrt scene into account.
+3. Fix a problem for `InfiniteAreaLight` and HDR images.
 4. Fix a problem with world-space normals and uv-coords.
-5. Implement TriangleFilter (this resolves [issue #18][issue_018]).
-6. Implemented UberMaterial [issue #35][issue_035].
-7. Deal with TransformBegin and TransformEnd (see [issue #36][issue_036]).
+5. Implemented `TriangleFilter` (this resolves [issue #18][issue_018]).
+6. Implemented `UberMaterial` [issue #35][issue_035].
+7. Deal with `TransformBegin` and `TransformEnd` (see [issue #36][issue_036]).
 8. Fixed two bugs, one for mipmaps, the other for Bsdfs.
 9. Implemented the curve shape (see [issue #37][issue_037]).
-10. Implemented HairMaterial [issue #38][issue_038].
+10. Implemented `HairMaterial` [issue #38][issue_038].
 
 ## v0.2.6
 
