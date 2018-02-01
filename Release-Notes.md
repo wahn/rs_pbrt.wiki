@@ -1,5 +1,18 @@
 # Release Notes
 
+## v0.2.7
+
+1. Implemented SubstrateMaterial [issue #34][issue_034].
+2. Taking ReverseOrientation in a .pbrt scene into account.
+3. Fix a problem for InfiniteAreaLight and HDR images.
+4. Fix a problem with world-space normals and uv-coords.
+5. Implement TriangleFilter (this resolves [issue #18][issue_018]).
+6. Implemented UberMaterial [issue #35][issue_035].
+7. Deal with TransformBegin and TransformEnd (see [issue #36][issue_036]).
+8. Fixed two bugs, one for mipmaps, the other for Bsdfs.
+9. Implemented the curve shape (see [issue #37][issue_037]).
+10. Implemented HairMaterial [issue #38][issue_038].
+
 ## v0.2.6
 
 1. Created and solved [issue #27][issue_027] for using [PLY][ply]
@@ -1063,6 +1076,7 @@ public **functions**:
 [org_pic]: https://www.janwalter.org/assets/spheres-differentials-texfilt.png
 [docs]: https://www.janwalter.org/doc/rust/pbrt/index.html
 [issue_003]: https://github.com/wahn/rs_pbrt/issues/3
+[issue_018]: https://github.com/wahn/rs_pbrt/issues/18
 [issue_020]: https://github.com/wahn/rs_pbrt/issues/20
 [issue_024]: https://github.com/wahn/rs_pbrt/issues/24
 [issue_026]: https://github.com/wahn/rs_pbrt/issues/26
@@ -1073,6 +1087,11 @@ public **functions**:
 [issue_031]: https://github.com/wahn/rs_pbrt/issues/31
 [issue_032]: https://github.com/wahn/rs_pbrt/issues/32
 [issue_033]: https://github.com/wahn/rs_pbrt/issues/33
+[issue_034]: https://github.com/wahn/rs_pbrt/issues/34
+[issue_035]: https://github.com/wahn/rs_pbrt/issues/35
+[issue_036]: https://github.com/wahn/rs_pbrt/issues/36
+[issue_037]: https://github.com/wahn/rs_pbrt/issues/37
+[issue_038]: https://github.com/wahn/rs_pbrt/issues/38
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [openexr_crate]: https://crates.io/crates/openexr
