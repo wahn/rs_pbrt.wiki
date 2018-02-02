@@ -12,6 +12,36 @@
 8. Fixed two bugs, one for mipmaps, the other for Bsdfs.
 9. Implemented the curve shape (see [issue #37][issue_037]).
 10. Implemented `HairMaterial` [issue #38][issue_038].
+11. Have a default **matte** material for the `GraphicsState`.
+
+### Ganesha Statue
+
+Very detailed scan of a small statue with over 4.3 million triangles,
+illuminated by a few area light sources.
+
+![Ganesha Statue](https://www.janwalter.org/assets/ganesha.png)
+
+The ground object consists of two triangles using the default matte
+material, the ganesha statue is using a **substrate** material with a
+texture.
+
+## Classroom
+
+The Japanese Classroom scene comes from Benedikt Bitterli’s [Rendering
+Resources][rendering-resources].
+
+![Classroom room rendered by
+rs_pbrt](https://www.janwalter.org/assets/classroom_pbrt_rust.png)
+
+While debugging this scene (see [issue #36][issue_036]) I noticed that
+the parser didn't deal with `TransformBegin` and `TransformEnd` (yet)
+and fixed that.
+
+There are other scene which I was able to render with the Rust version
+of PBRT and ther resulting images can be seen
+[here][other_scenes]. The PBRT scene files were slightly modified and
+can be downloaded from my [web site][download] (at the bottom of the
+download page).
 
 ## v0.2.6
 
@@ -1109,3 +1139,6 @@ public **functions**:
 [dof]: https://en.wikipedia.org/wiki/Depth_of_field
 [mis]: http://blog.yiningkarlli.com/2015/02/multiple-importance-sampling.html
 [travis]: https://travis-ci.org/wahn/rs_pbrt/builds
+[rendering-resources]: https://benedikt-bitterli.me/resources
+[other_scenes]: https://github.com/wahn/export_multi/tree/master/other_scenes/img
+[download]: https://www.janwalter.org/download
