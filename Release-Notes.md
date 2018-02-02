@@ -37,8 +37,8 @@ While debugging this scene (see [issue #36][issue_036]) I noticed that
 the parser didn't deal with `TransformBegin` and `TransformEnd` (yet)
 and fixed that.
 
-There are other scene which I was able to render with the Rust version
-of PBRT and ther resulting images can be seen
+There are other scenes which I was able to render with the Rust
+version of PBRT and the resulting images can be seen
 [here][other_scenes]. The PBRT scene files were slightly modified and
 can be downloaded from my [web site][download] (at the bottom of the
 download page).
