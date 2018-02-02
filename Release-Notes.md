@@ -43,6 +43,13 @@ version of PBRT and the resulting images can be seen
 can be downloaded from my [web site][download] (at the bottom of the
 download page).
 
+## Hair
+
+The [hair scattering][hair-scattering] model in action:
+
+![Curly and straight hair rendered by Rust version of
+PBRT](https://www.janwalter.org/assets/hair_rust_pbrt.png)
+
 ## v0.2.6
 
 1. Created and solved [issue #27][issue_027] for using [PLY][ply]
@@ -1142,3 +1149,4 @@ public **functions**:
 [rendering-resources]: https://benedikt-bitterli.me/resources
 [other_scenes]: https://github.com/wahn/export_multi/tree/master/other_scenes/img
 [download]: https://www.janwalter.org/download
+[hair-scattering]: http://www.pbrt.org/hair.pdf
