@@ -7,6 +7,13 @@ Version 0.3.0 can render with **bi-directional path tracing** now:
 ![Comparison between uni- and bi-directional path
 tracing](https://www.janwalter.org/assets/rs_pbrt_bidir_01.png)
 
+On the left the same scene was rendered with uni-directional path
+tracing and the resulting image contains much more noise, on the left
+bi-directional path tracing was used (with otherwise identical
+settings). Rays leaving the scene without hitting geometry render
+black right now (see windows). This should be fixed for future
+releases.
+
 ## v0.2.7
 
 1. Implemented `SubstrateMaterial` [issue #34][issue_034].
