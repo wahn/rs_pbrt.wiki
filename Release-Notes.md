@@ -2,17 +2,23 @@
 
 ## v0.3.0
 
-Version 0.3.0 can render with **bi-directional path tracing** now:
+Version 0.3.0 can render with **bi-directional path tracing** (BDPT)
+now:
 
 ![Comparison between uni- and bi-directional path
 tracing](https://www.janwalter.org/assets/rs_pbrt_bidir_01.png)
 
 On the left the same scene was rendered with uni-directional path
-tracing and the resulting image contains much more noise, on the left
+tracing and the resulting image contains much more noise, on the right
 bi-directional path tracing was used (with otherwise identical
 settings). Rays leaving the scene without hitting geometry render
 black right now (see windows). This should be fixed for future
 releases.
+
+Here is another scene which profits from using BDPT:
+
+![Art gallery rendered with bi-directional path
+tracing](https://www.janwalter.org/assets/art_gallery_pbrt_rust_07n.png)
 
 ## v0.2.7
 
