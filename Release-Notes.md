@@ -1,5 +1,12 @@
 # Release Notes
 
+## v0.3.0
+
+Version 0.3.0 can render with **bi-directional path tracing** now:
+
+![Comparison between uni- and bi-directional path
+tracing](https://www.janwalter.org/assets/rs_pbrt_bidir_01.png)
+
 ## v0.2.7
 
 1. Implemented `SubstrateMaterial` [issue #34][issue_034].
