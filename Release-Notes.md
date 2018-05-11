@@ -33,6 +33,7 @@ pub struct MeasuredSS {
 pub struct HenyeyGreenstein {
 pub struct MediumInterface {
 ```
+
 One new **constant**:
 
 ```shell
@@ -57,6 +58,25 @@ pub fn phase_hg(cos_theta: Float, g: Float) -> Float {
 ```
 
 ### new file   src/integrators/mlt.rs
+
+I started to implement the `MLTIntegrator` (see [issue
+#43][issue_043]), but for now we only got some skeleton code:
+
+[Contains][integrators-mlt] two new **structs**:
+
+```shell
+jan@purism:~/git/self_hosted/Rust/pbrt$ grep "^pub struct" src/integrators/mlt.rs 
+pub struct MLTSampler {
+pub struct MLTIntegrator {
+```
+
+Two new **constants**:
+
+```shell
+jan@purism:~/git/self_hosted/Rust/pbrt$ grep "^pub const" src/integrators/mlt.rs 
+pub const CAMERA_STREAM_INDEX: u8 = 0;
+pub const N_SAMPLE_STREAMS: u8 = 3;
+```
 
 ### new file   src/lights/spot.rs
 
@@ -1294,6 +1314,7 @@ public **functions**:
 [issue_036]: https://github.com/wahn/rs_pbrt/issues/36
 [issue_037]: https://github.com/wahn/rs_pbrt/issues/37
 [issue_038]: https://github.com/wahn/rs_pbrt/issues/38
+[issue_043]: https://github.com/wahn/rs_pbrt/issues/43
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [openexr_crate]: https://crates.io/crates/openexr
@@ -1319,3 +1340,4 @@ public **functions**:
 [pbrt-media]: https://www.janwalter.org/doc/rust/pbrt/media/index.html
 [medium-trait-medium]: https://www.janwalter.org/doc/rust/pbrt/core/medium/trait.Medium.html
 [core-medium]: https://www.janwalter.org/doc/rust/pbrt/core/medium/index.html
+[integrators-mlt]: https://www.janwalter.org/doc/rust/pbrt/integrators/mlt/index.html
