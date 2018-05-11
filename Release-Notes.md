@@ -16,7 +16,7 @@ Test scene for image above.
 During debugging I figured out that I got slightly different values
 between the C++ version and Rust. This file is a reminder and
 multiplying the two Float values first, before multiplying the result
-with a `Vector3f` makes a difference:
+with a `Vector3f`, makes a difference:
 
 ```diff
 -    *x * sin_theta * phi.cos() + *y * sin_theta * phi.sin() + *z * cos_theta
@@ -24,6 +24,37 @@ with a `Vector3f` makes a difference:
 ```
 
 ### new file   src/core/medium.rs
+
+[Contains] three new **structs**:
+
+```shell
+$ grep "^pub struct" src/core/medium.rs 
+pub struct MeasuredSS {
+pub struct HenyeyGreenstein {
+pub struct MediumInterface {
+```
+One new **constant**:
+
+```shell
+$ grep "^pub const" src/core/medium.rs 
+pub const SUBSURFACE_PARAMETER_TABLE: [MeasuredSS; 47] = [
+```
+
+Two new **traits**:
+
+```shell
+$ grep "^pub trait" src/core/medium.rs 
+pub trait PhaseFunction {
+pub trait Medium {
+```
+
+And two new functions:
+
+```shell
+$ grep "^pub fn" src/core/medium.rs 
+pub fn get_medium_scattering_properties(
+pub fn phase_hg(cos_theta: Float, g: Float) -> Float {
+```
 
 ### new file   src/integrators/mlt.rs
 
