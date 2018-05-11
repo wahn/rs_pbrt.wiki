@@ -9,7 +9,8 @@ caustic][volumetric-caustic].
 
 ### new file   assets/scenes/caustic.pbrt
 
-Test scene for image above.
+Test scene for image above (see also [issue
+#46][issue_046]).
 
 ### new file   examples/geometry_spherical_direction_vec3.rs
 
@@ -1315,6 +1316,7 @@ public **functions**:
 [issue_037]: https://github.com/wahn/rs_pbrt/issues/37
 [issue_038]: https://github.com/wahn/rs_pbrt/issues/38
 [issue_043]: https://github.com/wahn/rs_pbrt/issues/43
+[issue_046]: https://github.com/wahn/rs_pbrt/issues/43
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [openexr_crate]: https://crates.io/crates/openexr
