@@ -5,7 +5,7 @@
 Version 0.3.1 can render **volumetric caustics** now:
 
 ![A glass sphere in participating media, showing off a volumetric
-caustic](https://www.janwalter.org/assets/volume-causticx.png)
+caustic](https://www.janwalter.org/assets/volume-caustic.png)
 
 ### new file   assets/scenes/caustic.pbrt
 
@@ -33,7 +33,7 @@ with a Vector3f makes a difference:
 
 ### new file   src/media/mod.rs
 
-See [pbrt-media][media] in the documentation.
+See [media][pbrt-media] in the documentation.
 
 ## v0.3.0
 
