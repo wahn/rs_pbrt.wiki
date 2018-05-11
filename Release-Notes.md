@@ -4,8 +4,8 @@
 
 Version 0.3.1 can render **volumetric caustics** now:
 
-![A glass sphere in participating media, showing off a volumetric
-caustic](https://www.janwalter.org/assets/volume-caustic.png)
+A glass sphere in participating media, showing off a [volumetric
+caustic][volumetric-caustic].
 
 ### new file   assets/scenes/caustic.pbrt
 
@@ -1284,5 +1284,6 @@ public **functions**:
 [other_scenes]: https://github.com/wahn/export_multi/tree/master/other_scenes/img
 [download]: https://www.janwalter.org/download
 [hair-scattering]: http://www.pbrt.org/hair.pdf
+[volumetric-caustic]: (https://www.janwalter.org/assets/volume-caustic.png)
 [pbrt-media]: https://www.janwalter.org/doc/rust/pbrt/media/index.html
 [medium-trait-medium]: https://www.janwalter.org/doc/rust/pbrt/core/medium/trait.Medium.html
