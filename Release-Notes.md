@@ -1316,7 +1316,7 @@ public **functions**:
 [issue_037]: https://github.com/wahn/rs_pbrt/issues/37
 [issue_038]: https://github.com/wahn/rs_pbrt/issues/38
 [issue_043]: https://github.com/wahn/rs_pbrt/issues/43
-[issue_046]: https://github.com/wahn/rs_pbrt/issues/43
+[issue_046]: https://github.com/wahn/rs_pbrt/issues/46
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [openexr_crate]: https://crates.io/crates/openexr
