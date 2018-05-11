@@ -9,9 +9,19 @@ caustic](https://www.janwalter.org/assets/volume-caustic.png)
 
 ### new file   assets/scenes/caustic.pbrt
 
-Test scene for inage above.
+Test scene for image above.
 
 ### new file   examples/geometry_spherical_direction_vec3.rs
+
+During debugging I figured out that I got slightly different values
+between the C++ version and Rust. This file is a reminder and
+multiplying the two Float values first, before multiplying the result
+with a Vector3f makes a difference:
+
+```diff
+-    *x * sin_theta * phi.cos() + *y * sin_theta * phi.sin() + *z * cos_theta
++    *x * (sin_theta * phi.cos()) + *y * (sin_theta * phi.sin()) + *z * cos_theta
+```
 
 ### new file   src/core/medium.rs
 
