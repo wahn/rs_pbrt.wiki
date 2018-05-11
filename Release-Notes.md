@@ -81,6 +81,9 @@ pub const N_SAMPLE_STREAMS: u8 = 3;
 
 ### new file   src/lights/spot.rs
 
+For the test scene with volumetric caustics we needed a [SpotLight][lights-spot] (see [issue
+#21][issue_021]).
+
 ### new file   src/media/homogeneous.rs
 
 Contains:
@@ -1301,6 +1304,7 @@ public **functions**:
 [issue_003]: https://github.com/wahn/rs_pbrt/issues/3
 [issue_018]: https://github.com/wahn/rs_pbrt/issues/18
 [issue_020]: https://github.com/wahn/rs_pbrt/issues/20
+[issue_021]: https://github.com/wahn/rs_pbrt/issues/21
 [issue_024]: https://github.com/wahn/rs_pbrt/issues/24
 [issue_026]: https://github.com/wahn/rs_pbrt/issues/26
 [issue_027]: https://github.com/wahn/rs_pbrt/issues/27
@@ -1343,3 +1347,4 @@ public **functions**:
 [medium-trait-medium]: https://www.janwalter.org/doc/rust/pbrt/core/medium/trait.Medium.html
 [core-medium]: https://www.janwalter.org/doc/rust/pbrt/core/medium/index.html
 [integrators-mlt]: https://www.janwalter.org/doc/rust/pbrt/integrators/mlt/index.html
+[lights-spot]: https://www.janwalter.org/doc/rust/pbrt/lights/spot/index.html
