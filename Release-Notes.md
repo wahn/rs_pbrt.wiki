@@ -5,7 +5,7 @@
 Version 0.3.1 can render **volumetric caustics** now:
 
 ![A glass sphere in participating media, showing off a volumetric
-caustic](https://www.janwalter.org/assets/volume-caustic.png)
+caustic](https://www.janwalter.org/assets/volume-causticx.png)
 
 ### new file   assets/scenes/caustic.pbrt
 
@@ -32,6 +32,8 @@ with a Vector3f makes a difference:
 ### new file   src/media/homogeneous.rs
 
 ### new file   src/media/mod.rs
+
+See [pbrt-media][media] in the documentation.
 
 ## v0.3.0
 
@@ -1269,3 +1271,4 @@ public **functions**:
 [other_scenes]: https://github.com/wahn/export_multi/tree/master/other_scenes/img
 [download]: https://www.janwalter.org/download
 [hair-scattering]: http://www.pbrt.org/hair.pdf
+[pbrt-media]: https://www.janwalter.org/doc/rust/pbrt/media/index.html
