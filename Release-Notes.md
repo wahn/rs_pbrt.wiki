@@ -25,7 +25,7 @@ with a `Vector3f`, makes a difference:
 
 ### new file   src/core/medium.rs
 
-[Contains] three new **structs**:
+[Contains][core-medium] three new **structs**:
 
 ```shell
 $ grep "^pub struct" src/core/medium.rs 
@@ -1318,3 +1318,4 @@ public **functions**:
 [volumetric-caustic]: https://www.janwalter.org/assets/volume-caustic.png
 [pbrt-media]: https://www.janwalter.org/doc/rust/pbrt/media/index.html
 [medium-trait-medium]: https://www.janwalter.org/doc/rust/pbrt/core/medium/trait.Medium.html
+[core-medium]: https://www.janwalter.org/doc/rust/pbrt/core/medium/index.html
