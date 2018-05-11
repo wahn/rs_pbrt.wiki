@@ -7,13 +7,21 @@ Version 0.3.1 can render **volumetric caustics** now:
 ![A glass sphere in participating media, showing off a volumetric
 caustic](https://www.janwalter.org/assets/volume-caustic.png)
 
-new file   assets/scenes/caustic.pbrt
-new file   examples/geometry_spherical_direction_vec3.rs
-new file   src/core/medium.rs
-new file   src/integrators/mlt.rs
-new file   src/lights/spot.rs
-new file   src/media/homogeneous.rs
-new file   src/media/mod.rs
+### new file   assets/scenes/caustic.pbrt
+
+Test scene for inage above.
+
+### new file   examples/geometry_spherical_direction_vec3.rs
+
+### new file   src/core/medium.rs
+
+### new file   src/integrators/mlt.rs
+
+### new file   src/lights/spot.rs
+
+### new file   src/media/homogeneous.rs
+
+### new file   src/media/mod.rs
 
 ## v0.3.0
 
