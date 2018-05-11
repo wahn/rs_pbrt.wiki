@@ -5,8 +5,7 @@
 Version 0.3.1 can render **volumetric caustics** now:
 
 ![A glass sphere in participating media, showing off a volumetric
-caustic](A Volumetric
-Caustic](https://www.janwalter.org/assets/volume-caustic.png)
+caustic](https://www.janwalter.org/assets/volume-caustic.png)
 
 ## v0.3.0
 
