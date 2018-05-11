@@ -16,7 +16,7 @@ Test scene for image above.
 During debugging I figured out that I got slightly different values
 between the C++ version and Rust. This file is a reminder and
 multiplying the two Float values first, before multiplying the result
-with a Vector3f makes a difference:
+with a `Vector3f` makes a difference:
 
 ```diff
 -    *x * sin_theta * phi.cos() + *y * sin_theta * phi.sin() + *z * cos_theta
@@ -30,6 +30,19 @@ with a Vector3f makes a difference:
 ### new file   src/lights/spot.rs
 
 ### new file   src/media/homogeneous.rs
+
+Contains:
+
+```rust
+pub struct HomogeneousMedium {
+    pub sigma_a: Spectrum,
+    pub sigma_s: Spectrum,
+    pub sigma_t: Spectrum,
+    pub g: Float,
+}
+```
+
+Which implements the [Medium trait][medium-trait-medium].
 
 ### new file   src/media/mod.rs
 
@@ -1272,3 +1285,4 @@ public **functions**:
 [download]: https://www.janwalter.org/download
 [hair-scattering]: http://www.pbrt.org/hair.pdf
 [pbrt-media]: https://www.janwalter.org/doc/rust/pbrt/media/index.html
+[medium-trait-medium]: https://www.janwalter.org/doc/rust/pbrt/core/medium/trait.Medium.html
