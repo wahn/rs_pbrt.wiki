@@ -1,5 +1,13 @@
 # Release Notes
 
+## v0.3.1
+
+Version 0.3.1 can render **volumetric caustics** now:
+
+![A glass sphere in participating media, showing off a volumetric
+caustic](A Volumetric
+Caustic](https://www.janwalter.org/assets/volume-caustic.png)
+
 ## v0.3.0
 
 Version 0.3.0 can render with **bi-directional path tracing** (BDPT)
