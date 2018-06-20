@@ -1,5 +1,40 @@
 # Release Notes
 
+## v0.3.2
+
+Version 0.3.2 can render with [Metropolis Light Transport][mlt]
+now. See [blog][mlt_blog] post to see some images.
+
+The [openexr crate][openexr_crate] got upgraded to version 0.6. The
+MLT main render loop does use the [rayon crate][rayon_crate] (a
+data-parallelism library) to run several Markov chains in parallel
+(using `par_iter()`).
+
+There are two progress bars for the two stages of rendering. The first
+one isn't very clever and should probably be changed in the
+future. Basically a large vector of float values (bootstrap samples)
+is split into `num_cores` chunks and each processor is dealing with
+one chunk. After that the main render loop indicates with a progress
+bar the number of Markov chains which were already dealt with, and an
+estimate about the remaining render time.
+
+All three render functions use `Arc` now for the camera pointer
+(instead of a `Box`).
+
+There is a new linear interpolation function (lerp) for `Bounds2`.
+
+The signatures of `VisibilityTester::tr(...)` and `Medium::tr(...)` changed.
+
+New constant `SQRT_2` in `core/pbrt.rs` and new function
+`erf_inv(...)`.
+
+Four issues were closed:
+
+1. bootstrap samples differ (see [issue #48][issue_048])
+2. Implement MLTIntegrator (see [issue #43][issue_043])
+3. Show status of MLT render loop via progress bars (see [issue #49][issue_049])
+4. Fix "black windows" for bi-directional path tracing (see [issue #50][issue_050])
+
 ## v0.3.1
 
 Version 0.3.1 can render **volumetric caustics** now:
@@ -1321,6 +1356,9 @@ public **functions**:
 [issue_038]: https://github.com/wahn/rs_pbrt/issues/38
 [issue_043]: https://github.com/wahn/rs_pbrt/issues/43
 [issue_046]: https://github.com/wahn/rs_pbrt/issues/46
+[issue_048]: https://github.com/wahn/rs_pbrt/issues/48
+[issue_049]: https://github.com/wahn/rs_pbrt/issues/49
+[issue_050]: https://github.com/wahn/rs_pbrt/issues/50
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [openexr_crate]: https://crates.io/crates/openexr
@@ -1348,3 +1386,6 @@ public **functions**:
 [core-medium]: https://www.janwalter.org/doc/rust/pbrt/core/medium/index.html
 [integrators-mlt]: https://www.janwalter.org/doc/rust/pbrt/integrators/mlt/index.html
 [lights-spot]: https://www.janwalter.org/doc/rust/pbrt/lights/spot/index.html
+[mlt]: https://en.wikipedia.org/wiki/Metropolis_light_transport
+[mlt_blog]: https://www.janwalter.org/jekyll/rendering/pbrt/2018/06/19/metropolis-light-transport.html
+[rayon_crate]: https://crates.io/crates/rayon
