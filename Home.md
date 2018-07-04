@@ -52,12 +52,13 @@ The second executable can parse a scene description via the
 [pest][pest] crate:
 
 ```
-./target/release/examples/pest_test -h
-Usage: ./target/release/examples/pest_test [options]
+./target/release/examples/rs_pbrt -h
+Usage: ./target/release/examples/rs_pbrt [options]
 
 Options:
     -h, --help          print this help menu
     -i FILE             parse an input file
+    -t, --nthreads NUM  use specified number of threads for rendering
     -v, --version       print version number
 ```
 
@@ -67,7 +68,7 @@ You can render the same test scene as above (using a texture file on
 the ground) like this:
 
 ```
-./target/release/examples/pest_test -i assets/scenes/spheres-differentials-texfilt.pbrt
+./target/release/examples/rs_pbrt -i assets/scenes/spheres-differentials-texfilt.pbrt
 ```
 
 ### Teapot
@@ -76,7 +77,7 @@ The scene can be rendered by simply pointing to another provided input
 file:
 
 ```
-./target/release/examples/pest_test -i assets/scenes/teapot-area-light.pbrt
+./target/release/examples/rs_pbrt -i assets/scenes/teapot-area-light.pbrt
 ```
 
 The resulting image is almost identical to the C++ version of PBRT:
@@ -89,7 +90,7 @@ The scene will be used for global illumination, but here is how it
 looks like with direct lighting:
 
 ```
-./target/release/examples/pest_test -i assets/scenes/cornell_box.pbrt
+./target/release/examples/rs_pbrt -i assets/scenes/cornell_box.pbrt
 ```
 
 ```
@@ -152,7 +153,7 @@ Integrator "ambientocclusion"
 ### Simple room
 
 ```
-> ./target/release/examples/pest_test -i assets/scenes/simple_room.pbrt
+> ./target/release/examples/rs_pbrt -i assets/scenes/simple_room.pbrt
 ...
 done.
 ```
@@ -167,7 +168,7 @@ https://github.com/wahn/export_multi/tree/master/01_simple_room
 ### Cafe scene
 
 ```
-> ./target/release/examples/pest_test -i assets/scenes/cafe_scene1.pbrt
+> ./target/release/examples/rs_pbrt -i assets/scenes/cafe_scene1.pbrt
 ...
 done.
 ```
@@ -178,7 +179,7 @@ done.
 or
 
 ```
-> ./target/release/examples/pest_test -i assets/scenes/cafe_scene2.pbrt
+> ./target/release/examples/rs_pbrt -i assets/scenes/cafe_scene2.pbrt
 ...
 done.
 ```
@@ -196,7 +197,7 @@ The scene is quiet big, you have to gunzip it first (via '`gunzip
 art_gallery.pbrt.gz`').
 
 ```
-> ./target/release/examples/pest_test -i assets/scenes/art_gallery.pbrt
+> ./target/release/examples/rs_pbrt -i assets/scenes/art_gallery.pbrt
 ...
 done.
 ```
@@ -215,7 +216,7 @@ The scene is quiet big, you have to gunzip it first (via '`gunzip
 conference_room.pbrt.gz`').
 
 ```
-> ./target/release/examples/pest_test -i assets/scenes/conference_room.pbrt
+> ./target/release/examples/rs_pbrt -i assets/scenes/conference_room.pbrt
 ...
 done.
 ```
@@ -233,7 +234,7 @@ perspectives of the same scene.
 ### Example .pbrt File
 
 ```
-> ./target/release/examples/pest_test -i assets/scenes/example.pbrt
+> ./target/release/examples/rs_pbrt -i assets/scenes/example.pbrt
 ...
 done.
 ```
