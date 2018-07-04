@@ -1,9 +1,18 @@
 # Release Notes
 
-## vx.y.z !!!
+## v0.4.0.
 
-atomic = "0.4"
-rustup default stable
+The current version should compile with all three Rust versions
+(**stable**, beta, nightly).
+
+The main executable to render test scenes is called `rs_pbrt` now:
+
+```shell
+> ./target/release/examples/rs_pbrt -v
+./target/release/examples/rs_pbrt 0.4.0
+```
+
+The `atomic` crate was upgraded to version 0.4.
 
 ## v0.3.2
 
