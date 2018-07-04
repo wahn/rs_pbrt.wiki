@@ -20,6 +20,12 @@ The `atomic` crate was upgraded to version 0.4.
 Most of the functionality which is independent of the parser, moved
 into the [API][api].
 
+All **global variables** within the parser **are gone** now. They are
+all collected within `ApiState` (see [link][api-state]) and there is
+no need for **unsafe** code blocks to deal with them.
+
+All test scenes are collected on [GitLab][test-scenes] now.
+
 ## v0.3.2
 
 Version 0.3.2 can render with [Metropolis Light Transport][mlt]
@@ -1411,3 +1417,5 @@ public **functions**:
 [mlt_blog]: https://www.janwalter.org/jekyll/rendering/pbrt/2018/06/19/metropolis-light-transport.html
 [rayon_crate]: https://crates.io/crates/rayon
 [api]: https://www.janwalter.org/doc/rust/pbrt/core/api/index.html
+[test-scenes]: https://gitlab.com/jdb-walter/rs-pbrt-test-scenes/wikis/home
+[api-state]: https://www.janwalter.org/doc/rust/pbrt/core/api/struct.ApiState.html
