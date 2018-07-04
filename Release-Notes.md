@@ -5,7 +5,7 @@
 The current version should compile with all three Rust versions
 (**stable**, beta, nightly).
 
-The main executable to render test scenes is called `rs_pbrt` now:
+The main executable to render test scenes is called `rs_pbrt`:
 
 ```shell
 > ./target/release/examples/rs_pbrt -v
@@ -20,11 +20,11 @@ The `atomic` crate was upgraded to version 0.4.
 Most of the functionality which is independent of the parser, moved
 into the [API][api].
 
-All **global variables** within the parser **are gone** now. They are
+All **global variables** within the parser **are gone**. They are
 all collected within `ApiState` (see [link][api-state]) and there is
 no need for **unsafe** code blocks to deal with them.
 
-All test scenes are collected on [GitLab][test-scenes] now.
+All test scenes are collected on [GitLab][test-scenes].
 
 ## v0.3.2
 
