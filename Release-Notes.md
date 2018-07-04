@@ -12,7 +12,13 @@ The main executable to render test scenes is called `rs_pbrt` now:
 ./target/release/examples/rs_pbrt 0.4.0
 ```
 
+[Issue #39][issue_039] was resolved and the latest version of the
+`pest` crate is being used.
+
 The `atomic` crate was upgraded to version 0.4.
+
+Most of the functionality which is independent of the parser, moved
+into the [API][api].
 
 ## v0.3.2
 
@@ -1368,6 +1374,7 @@ public **functions**:
 [issue_036]: https://github.com/wahn/rs_pbrt/issues/36
 [issue_037]: https://github.com/wahn/rs_pbrt/issues/37
 [issue_038]: https://github.com/wahn/rs_pbrt/issues/38
+[issue_039]: https://github.com/wahn/rs_pbrt/issues/39
 [issue_043]: https://github.com/wahn/rs_pbrt/issues/43
 [issue_046]: https://github.com/wahn/rs_pbrt/issues/46
 [issue_048]: https://github.com/wahn/rs_pbrt/issues/48
@@ -1403,3 +1410,4 @@ public **functions**:
 [mlt]: https://en.wikipedia.org/wiki/Metropolis_light_transport
 [mlt_blog]: https://www.janwalter.org/jekyll/rendering/pbrt/2018/06/19/metropolis-light-transport.html
 [rayon_crate]: https://crates.io/crates/rayon
+[api]: https://www.janwalter.org/doc/rust/pbrt/core/api/index.html
