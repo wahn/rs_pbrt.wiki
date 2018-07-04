@@ -154,8 +154,6 @@ Integrator "ambientocclusion"
 
 ```
 > ./target/release/examples/rs_pbrt -i assets/scenes/simple_room.pbrt
-...
-done.
 ```
 
 ![Simple room rendered via Rust using path
@@ -169,8 +167,6 @@ https://github.com/wahn/export_multi/tree/master/01_simple_room
 
 ```
 > ./target/release/examples/rs_pbrt -i assets/scenes/cafe_scene1.pbrt
-...
-done.
 ```
 
 ![Cafe scene rendered via Rust using path
@@ -180,8 +176,6 @@ or
 
 ```
 > ./target/release/examples/rs_pbrt -i assets/scenes/cafe_scene2.pbrt
-...
-done.
 ```
 
 ![Variation of the cafe scene rendered via Rust using path
@@ -198,8 +192,6 @@ art_gallery.pbrt.gz`').
 
 ```
 > ./target/release/examples/rs_pbrt -i assets/scenes/art_gallery.pbrt
-...
-done.
 ```
 
 ![Art gallery rendered via Rust using direct
@@ -217,8 +209,6 @@ conference_room.pbrt.gz`').
 
 ```
 > ./target/release/examples/rs_pbrt -i assets/scenes/conference_room.pbrt
-...
-done.
 ```
 
 ![Conference Room rendered via Rust using path
@@ -235,8 +225,6 @@ perspectives of the same scene.
 
 ```
 > ./target/release/examples/rs_pbrt -i assets/scenes/example.pbrt
-...
-done.
 ```
 
 ![Example of a pbrt file from

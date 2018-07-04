@@ -1,5 +1,10 @@
 # Release Notes
 
+## vx.y.z !!!
+
+atomic = "0.4"
+rustup default stable
+
 ## v0.3.2
 
 Version 0.3.2 can render with [Metropolis Light Transport][mlt]
