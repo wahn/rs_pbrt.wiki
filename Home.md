@@ -12,15 +12,6 @@ The library is kept in **several files** and sub-folders (in the **src
 directory**), an **example directory** contains several example files
 using the library.
 
-**Warning:** Currently you need to download and compile with **Rust
-  nightly**:
-
-```
-rustup install nightly
-rustup default nightly
-cargo test --release
-```
-
 ## API
 
 One executable does use the library and generates a test scene purely
