@@ -26,6 +26,28 @@ no need for **unsafe** code blocks to deal with them.
 
 All test scenes are collected on [GitLab][test-scenes].
 
+Version 0.4.0 consists of **115** public **structs**, **9 enums**,
+**21 traits**, and **176** public **functions**:
+
+```shell
+> pwd
+/mill3d/users/jan/git/github/rs_pbrt/src
+> rg -trust "^pub struct" | wc
+    115     463    5659
+> rg -trust "^pub enum" | wc
+      9      36     407
+> rg -trust "^pub trait" | wc
+     21      88     963
+> rg -trust "^pub fn" | wc
+    176    1349   13591
+```
+
+Here are the **traits**:
+
+```shell
+> rg -trust "^pub trait" 
+```
+
 ## v0.3.2
 
 Version 0.3.2 can render with [Metropolis Light Transport][mlt]
