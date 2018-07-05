@@ -46,6 +46,54 @@ Here are the **traits**:
 
 ```shell
 > rg -trust "^pub trait" 
+src/core/microfacet.rs
+12:pub trait MicrofacetDistribution {
+
+src/core/texture.rs
+17:pub trait TextureMapping2D {
+77:pub trait Texture<T> {
+
+src/core/lightdistrib.rs
+22:pub trait LightDistribution {
+
+src/core/interaction.rs
+28:pub trait Interaction {
+
+src/core/shape.rs
+16:pub trait Shape {
+
+src/core/integrator.rs
+23:pub trait SamplerIntegrator {
+
+src/core/primitive.rs
+16:pub trait Primitive {
+
+src/core/light.rs
+26:pub trait Light {
+126:pub trait AreaLight: Light {
+
+src/core/camera.rs
+16:pub trait Camera {
+
+src/core/material.rs
+20:pub trait Material {
+
+src/core/sampler.rs
+12:pub trait Sampler: SamplerClone {
+36:pub trait PixelSampler: Sampler {}
+38:pub trait GlobalSampler: Sampler {}
+40:pub trait SamplerClone {
+
+src/core/medium.rs
+266:pub trait PhaseFunction {
+271:pub trait Medium {
+
+src/core/reflection.rs
+253:pub trait Bxdf {
+307:pub trait Fresnel {
+
+src/core/filter.rs
+11:pub trait Filter {
 ```
 
 ## v0.3.2
