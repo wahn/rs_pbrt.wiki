@@ -7,20 +7,97 @@ ported to the latest [pest][pest] crate version, a couple of problems
 were introduced and were unnoticed until you try to render some [test
 scenes][test-scenes].
 
-Otherwise I worked mainly on three issues:
+Otherwise I worked mainly on **three issues**:
 
 1. Basically I wanted to be able to use `Float` [image
    textures][image-texture] (see [issue #52][issue_052]), as well as
    `Spectrum` textures (which I had implemented already).
-2. While working on that I found a bug(see [issue #53][issue_053]), in
-   case the scene description was missing the `Integrator` line (which
-   was really easy to fix - the default string was wrong).
+2. While working on that I found a bug (see [issue #53][issue_053]),
+   in case the scene description was missing the `Integrator` line
+   (which was really easy to fix - the default string was wrong).
 3. I also needed a **better test scene** to see that those `Float`
    textures are read and handled correctly. Therefore I added a scene
    for [bump mapping][bump-mapping] which had one [imagemap][imagemap]
    texture to control where the bump mapping is supposed to happen,
    and one [ScaleTexture][scale-texture] to scale the effect (by a
    constant value). See [issue #54][issue_054]
+
+
+Version 0.4.1 consists of **116** public **structs**, **9 enums**,
+**23 traits**, and **179** public **functions**:
+
+```shell
+> pwd
+/home/jan/git/github/rs_pbrt/src
+> rg -trust "^pub struct" | wc
+    116     467    5252
+> rg -trust "^pub enum" | wc
+      9      36     371
+> rg -trust "^pub trait" | wc
+     23      96     972
+> rg -trust "^pub fn" | wc
+    179    1366   13070
+```
+
+Here are the **traits**:
+
+```shell
+> rg -trust "^pub trait" 
+core/reflection.rs
+253:pub trait Bxdf {
+307:pub trait Fresnel {
+
+core/mipmap.rs
+392:pub trait Clampable {
+
+core/primitive.rs
+16:pub trait Primitive {
+
+core/filter.rs
+11:pub trait Filter {
+
+core/camera.rs
+16:pub trait Camera {
+
+core/microfacet.rs
+12:pub trait MicrofacetDistribution {
+
+core/medium.rs
+266:pub trait PhaseFunction {
+271:pub trait Medium {
+
+core/light.rs
+26:pub trait Light {
+126:pub trait AreaLight: Light {
+
+textures/imagemap.rs
+103:pub trait ImageTextureConvert<T> {
+
+core/interaction.rs
+28:pub trait Interaction {
+
+core/texture.rs
+17:pub trait TextureMapping2D {
+77:pub trait Texture<T> {
+
+core/shape.rs
+16:pub trait Shape {
+
+core/integrator.rs
+23:pub trait SamplerIntegrator {
+
+core/lightdistrib.rs
+22:pub trait LightDistribution {
+
+core/material.rs
+26:pub trait Material {
+
+core/sampler.rs
+12:pub trait Sampler: SamplerClone {
+36:pub trait PixelSampler: Sampler {}
+38:pub trait GlobalSampler: Sampler {}
+40:pub trait SamplerClone {
+```
 
 ## v0.4.0.
 
@@ -53,7 +130,7 @@ Version 0.4.0 consists of **115** public **structs**, **9 enums**,
 
 ```shell
 > pwd
-/mill3d/users/jan/git/github/rs_pbrt/src
+/home/jan/git/github/rs_pbrt/src
 > rg -trust "^pub struct" | wc
     115     463    5659
 > rg -trust "^pub enum" | wc
@@ -281,7 +358,7 @@ traits**, and **138** public **functions**:
 
 ```shell
 > pwd
-/mill3d/users/jan/git/github/rs_pbrt/src
+/home/jan/git/github/rs_pbrt/src
 > rg -trust "^pub struct" | wc
     105     423    4739
 > rg -trust "^pub enum" | wc
@@ -490,7 +567,7 @@ traits**, and **117** public **functions**:
 
 ```shell
 > pwd
-/mill3d/users/jan/git/github/rs_pbrt/src
+/home/jan/git/github/rs_pbrt/src
 > rg -trust "^pub struct" | wc
      88     353    3927
 > rg -trust "^pub enum" | wc
