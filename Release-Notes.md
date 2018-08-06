@@ -1,5 +1,27 @@
 # Release Notes
 
+## v0.4.1.
+
+Since the last release where the main executable (**rs_pbrt**) was
+ported to the latest [pest][pest] crate version, a couple of problems
+were introduced and were unnoticed until you try to render some [test
+scenes][test-scenes].
+
+Otherwise I worked mainly on three issues:
+
+1. Basically I wanted to be able to use `Float` [image
+   textures][image-texture] (see [issue #52][issue_052]), as well as
+   `Spectrum` textures (which I had implemented already).
+2. While working on that I found a bug(see [issue #53][issue_053]), in
+   case the scene description was missing the `Integrator` line (which
+   was really easy to fix - the default string was wrong).
+3. I also needed a **better test scene** to see that those `Float`
+   textures are read and handled correctly. Therefore I added a scene
+   for [bump mapping][bump-mapping] which had one [imagemap][imagemap]
+   texture to control where the bump mapping is supposed to happen,
+   and one [ScaleTexture][scale-texture] to scale the effect (by a
+   constant value). See [issue #54][issue_054]
+
 ## v0.4.0.
 
 The current version should compile with all three Rust versions
@@ -1456,6 +1478,9 @@ public **functions**:
 [issue_048]: https://github.com/wahn/rs_pbrt/issues/48
 [issue_049]: https://github.com/wahn/rs_pbrt/issues/49
 [issue_050]: https://github.com/wahn/rs_pbrt/issues/50
+[issue_052]: https://github.com/wahn/rs_pbrt/issues/52
+[issue_053]: https://github.com/wahn/rs_pbrt/issues/53
+[issue_054]: https://github.com/wahn/rs_pbrt/issues/54
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [openexr_crate]: https://crates.io/crates/openexr
@@ -1489,3 +1514,7 @@ public **functions**:
 [api]: https://www.janwalter.org/doc/rust/pbrt/core/api/index.html
 [test-scenes]: https://gitlab.com/jdb-walter/rs-pbrt-test-scenes/wikis/home
 [api-state]: https://www.janwalter.org/doc/rust/pbrt/core/api/struct.ApiState.html
+[image-texture]: https://www.janwalter.org/doc/rust/pbrt/textures/imagemap/struct.ImageTexture.html
+[bump-mapping]: https://en.wikipedia.org/wiki/Bump_mapping
+[imagemap]: https://www.janwalter.org/doc/rust/pbrt/textures/imagemap/index.html
+[scale-texture]: https://www.janwalter.org/doc/rust/pbrt/textures/scale/struct.ScaleTexture.html
