@@ -1,5 +1,46 @@
 # Release Notes
 
+## v0.4.2.
+
+I started working on a parser, which can use another renderers scene
+description (in this case [Arnold][arnold]’s .ass files). It's in a
+very early stage of implementation but it can be used on a couple of
+test scenes already:
+
+```shell
+> ./target/release/examples/parse_ass_file -h
+Usage: ./target/release/examples/parse_ass_file [options]
+
+Options:
+    -h, --help          print this help menu
+    -i FILE             parse an input file
+    -s, --samples NUM   samples per pixel
+    -v, --version       print version number
+```
+
+Currently we allow to specify the number of **samples per pixel** on
+the command line, but limit the numbers to 8 bit (`u8`). In the future
+it will likely be raised to 16 bit unsigned integer numbers:
+
+```shell
+> ./target/release/examples/parse_ass_file -i assets/ass/cornell_box.ass -s 128
+```
+
+The three test scenes provided are:
+
+```shell
+> ls -1 assets/ass/c*.ass
+assets/ass/cafe_scene1.ass
+assets/ass/cafe_scene2.ass
+assets/ass/cornell_box.ass
+```
+
+I also worked on the parser a bit to be able to render a test scene
+from the [Blender to PBRTv3 exporter][blendPBRTv3]. Look at the
+resulting image at the [GitLab repository][plankgrid] gathering test
+scenes for this Rust based implementation of PBRT. The **.ass files**
+for [Arnold][arnold] (mentioned above) can be found there as well.
+
 ## v0.4.1.
 
 Since the last release where the main executable (**rs_pbrt**) was
@@ -1595,3 +1636,6 @@ public **functions**:
 [bump-mapping]: https://en.wikipedia.org/wiki/Bump_mapping
 [imagemap]: https://www.janwalter.org/doc/rust/pbrt/textures/imagemap/index.html
 [scale-texture]: https://www.janwalter.org/doc/rust/pbrt/textures/scale/struct.ScaleTexture.html
+[arnold]: https://www.solidangle.com/arnold
+[blendPBRTv3]: https://osr.jstudios.ovh/InstallBlenderExporterOnly
+[plankgrid]: https://gitlab.com/jdb-walter/rs-pbrt-test-scenes/wikis/plankgrid
