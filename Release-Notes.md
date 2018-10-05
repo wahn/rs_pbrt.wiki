@@ -20,9 +20,22 @@ which caused a lot of issues and **TODOs**:
    #58][issue_058]) for that.
 
 4. There was one material in particular which specified two filenames
-   for `Spectrum` parameters, which needed to read those files via a
-   new function called `ParamSet::add_sampled_spectrum_files()`. See
-   [issue #59][issue_059].
+   for `Spectrum` parameters. We had to deal with those filenames via
+   `ParamSet::add_sampled_spectrum_files()`. See [issue
+   #59][issue_059] but also read the content of those files via
+   `read_float_file()` (see [issue #60][issue_060]).
+
+5. The test scene contained a new `FourierMaterial`, which also had a
+   parameter which reads **BSDF** information from a file. So we
+   needed two more structs: `FourierBSDFTable` and `FourierBSDF`. See
+   [issue #61][issue_061]
+
+6. After implementing all the `Bxdf` trait methods for `FourierBSDF` I
+   triggered a **panic** during rendering of the test scene. While
+   debugging the problem I figured out that I had to go back to the
+   `ObjectInstance` lines, which do influence the scene bound, which
+   is used e.g. by `InfiniteAreaLight`. [Issue #63][issue_063] deals
+   with that aspect, but it didn't fix the **panic**.
 
 ## v0.4.2.
 
@@ -1627,6 +1640,9 @@ public **functions**:
 [issue_057]: https://github.com/wahn/rs_pbrt/issues/57
 [issue_058]: https://github.com/wahn/rs_pbrt/issues/58
 [issue_059]: https://github.com/wahn/rs_pbrt/issues/59
+[issue_060]: https://github.com/wahn/rs_pbrt/issues/60
+[issue_061]: https://github.com/wahn/rs_pbrt/issues/61
+[issue_063]: https://github.com/wahn/rs_pbrt/issues/63
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [openexr_crate]: https://crates.io/crates/openexr
