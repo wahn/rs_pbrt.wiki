@@ -1,5 +1,23 @@
 # Release Notes
 
+## v0.4.3.
+
+I added a new test scene to the [GitLab repository][pbrt-vw-van],
+which caused a lot of issues and **TODOs**:
+
+1. The first **task** (see [issue #56][issue_056]) I opened, was about
+   rendering the (new) **VW scene**. Which surely would create new
+   issues.
+
+2. The parser had to be changed to allow spaces in identifiers
+   (e.g. for materials). The related [issue #57][issue_057] can be
+   re-opened in the future for any **parser related problems** for
+   reading/parsing `.pbrt` scene files.
+   
+3. While working on the parser I saw that the test scene contains
+   `ObjectBegin`, `ObjectEnd`, and `ObjectInstance` keywords and I
+   opened a separate **enhancement** issue for that.
+
 ## v0.4.2.
 
 I started working on a parser, which can use another renderers scene
@@ -1599,6 +1617,8 @@ public **functions**:
 [issue_052]: https://github.com/wahn/rs_pbrt/issues/52
 [issue_053]: https://github.com/wahn/rs_pbrt/issues/53
 [issue_054]: https://github.com/wahn/rs_pbrt/issues/54
+[issue_056]: https://github.com/wahn/rs_pbrt/issues/56
+[issue_057]: https://github.com/wahn/rs_pbrt/issues/57
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [openexr_crate]: https://crates.io/crates/openexr
@@ -1639,3 +1659,4 @@ public **functions**:
 [arnold]: https://www.solidangle.com/arnold
 [blendPBRTv3]: https://osr.jstudios.ovh/InstallBlenderExporterOnly
 [plankgrid]: https://gitlab.com/jdb-walter/rs-pbrt-test-scenes/wikis/plankgrid
+[pbrt-vw-van]: https://gitlab.com/jdb-walter/rs-pbrt-test-scenes/wikis/pbrt-vw-van
