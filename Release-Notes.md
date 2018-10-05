@@ -38,7 +38,7 @@ which caused a lot of issues and **TODOs**:
 
 The two **sampled spectrum files** are now part of this repository and
 there is a new executable to test the function to read those kind of
-files (see [floatfile documentation][floatfile]):
+files (see [floatfile][floatfile] documentation):
 
 ```shell
 $ ./target/release/examples/core_read_float_file
@@ -67,66 +67,6 @@ Version 0.4.3 consists of **120** public **structs**, **9 enums**,
      23      96     972
 > rg -trust "^pub fn" | wc
     188    1428   13712
-```
-
-Here are the **traits**:
-
-```shell
-> rg -trust "^pub trait" 
-core/reflection.rs
-431:pub trait Bxdf {
-485:pub trait Fresnel {
-
-core/primitive.rs
-16:pub trait Primitive {
-
-core/filter.rs
-11:pub trait Filter {
-
-core/camera.rs
-16:pub trait Camera {
-
-core/microfacet.rs
-12:pub trait MicrofacetDistribution {
-
-core/medium.rs
-266:pub trait PhaseFunction {
-271:pub trait Medium {
-
-core/light.rs
-26:pub trait Light {
-126:pub trait AreaLight: Light {
-
-core/interaction.rs
-28:pub trait Interaction {
-
-core/shape.rs
-16:pub trait Shape {
-
-core/lightdistrib.rs
-22:pub trait LightDistribution {
-
-core/material.rs
-26:pub trait Material {
-
-core/sampler.rs
-12:pub trait Sampler: SamplerClone {
-36:pub trait PixelSampler: Sampler {}
-38:pub trait GlobalSampler: Sampler {}
-40:pub trait SamplerClone {
-
-textures/imagemap.rs
-103:pub trait ImageTextureConvert<T> {
-
-core/texture.rs
-17:pub trait TextureMapping2D {
-77:pub trait Texture<T> {
-
-core/integrator.rs
-23:pub trait SamplerIntegrator {
-
-core/mipmap.rs
-392:pub trait Clampable {
 ```
 
 ## v0.4.2.
