@@ -16,7 +16,13 @@ which caused a lot of issues and **TODOs**:
    
 3. While working on the parser I saw that the test scene contains
    `ObjectBegin`, `ObjectEnd`, and `ObjectInstance` keywords and I
-   opened a separate **enhancement** issue for that.
+   opened a separate **enhancement** issue (see [issue
+   #58][issue_058]) for that.
+
+4. There was one material in particular which specified two filenames
+   for `Spectrum` parameters, which needed to read those files via a
+   new function called `ParamSet::add_sampled_spectrum_files()`. See
+   [issue #59][issue_059].
 
 ## v0.4.2.
 
@@ -1619,6 +1625,8 @@ public **functions**:
 [issue_054]: https://github.com/wahn/rs_pbrt/issues/54
 [issue_056]: https://github.com/wahn/rs_pbrt/issues/56
 [issue_057]: https://github.com/wahn/rs_pbrt/issues/57
+[issue_058]: https://github.com/wahn/rs_pbrt/issues/58
+[issue_059]: https://github.com/wahn/rs_pbrt/issues/59
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [openexr_crate]: https://crates.io/crates/openexr
