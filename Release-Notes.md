@@ -38,7 +38,7 @@ which caused a lot of issues and **TODOs**:
 
 The two **sampled spectrum files** are now part of this repository and
 there is a new executable to test the function to read those kind of
-files:
+files (see [floatfile documentation][floatfile]):
 
 ```shell
 $ ./target/release/examples/core_read_float_file
@@ -46,6 +46,87 @@ read_float_file("/home/jan/git/self_hosted/Rust/pbrt/assets/spds/Al.k.spd", ...)
 [298.75705, 3.59375, 302.40042, 3.64, 306.13376, 3.689375, 309.96045, 3.74, 313.884, 3.789375, 317.90814, 3.84, 322.03683, 3.894375, 326.27414, 3.95, 330.62448, 4.005, 335.09238, 4.06, 339.68268, 4.11375, 344.40048, 4.17, 349.25122, 4.23375, 354.2405, 4.3, 359.37442, 4.365, 364.65933, 4.43, 370.10202, 4.49375, 375.70963, 4.56, 381.48978, 4.63375, 387.45056, 4.71, 393.60056, 4.784375, 399.94897, 4.86, 406.5055, 4.938125, 413.28058, 5.02, 420.28534, 5.10875, 427.53165, 5.2, 435.0322, 5.29, 442.80063, 5.38, 450.85156, 5.48, 459.20065, 5.58, 467.86484, 5.69, 476.8622, 5.8, 486.21246, 5.915, 495.9367, 6.03, 506.05786, 6.15, 516.60077, 6.28, 527.5922, 6.42, 539.06165, 6.55, 551.0408, 6.7, 563.56445, 6.85, 576.6706, 7.0, 590.4008, 7.15, 604.80084, 7.31, 619.9209, 7.48, 635.8163, 7.65, 652.5483, 7.82, 670.18475, 8.01, 688.80096, 8.21, 708.481, 8.39, 729.31866, 8.57, 751.41925, 8.62, 774.9011, 8.6, 799.89795, 8.45, 826.56116, 8.31, 855.0633, 8.21, 885.60126, 8.21]
 read_float_file("/home/jan/git/self_hosted/Rust/pbrt/assets/spds/Al.eta.spd", ...) returns true.
 [298.75705, 0.273375, 302.40042, 0.28, 306.13376, 0.286813, 309.96045, 0.294, 313.884, 0.301875, 317.90814, 0.31, 322.03683, 0.317875, 326.27414, 0.326, 330.62448, 0.33475, 335.09238, 0.344, 339.68268, 0.353813, 344.40048, 0.364, 349.25122, 0.374375, 354.2405, 0.385, 359.37442, 0.39575, 364.65933, 0.407, 370.10202, 0.419125, 375.70963, 0.432, 381.48978, 0.445688, 387.45056, 0.46, 393.60056, 0.474688, 399.94897, 0.49, 406.5055, 0.506188, 413.28058, 0.523, 420.28534, 0.540063, 427.53165, 0.558, 435.0322, 0.577313, 442.80063, 0.598, 450.85156, 0.620313, 459.20065, 0.644, 467.86484, 0.668625, 476.8622, 0.695, 486.21246, 0.72375, 495.9367, 0.755, 506.05786, 0.789, 516.60077, 0.826, 527.5922, 0.867, 539.06165, 0.912, 551.0408, 0.963, 563.56445, 1.02, 576.6706, 1.08, 590.4008, 1.15, 604.80084, 1.22, 619.9209, 1.3, 635.8163, 1.39, 652.5483, 1.49, 670.18475, 1.6, 688.80096, 1.74, 708.481, 1.91, 729.31866, 2.14, 751.41925, 2.41, 774.9011, 2.63, 799.89795, 2.8, 826.56116, 2.74, 855.0633, 2.58, 885.60126, 2.24]
+```
+
+I also had to implement several spline-based interpolation functions
+(see [interpolation][interpolation] for documentation). The biggest
+changes were made in [fourier][fourier] (`FourierMaterial`) and
+[reflection][reflection] (`FourierBSDF`, `FourierBSDFTable`).
+
+Version 0.4.3 consists of **120** public **structs**, **9 enums**,
+**23 traits**, and **188** public **functions**:
+
+```shell
+> pwd
+/home/jan/git/github/rs_pbrt/src
+> rg -trust "^pub struct" | wc
+    120     483    5430
+> rg -trust "^pub enum" | wc
+      9      36     371
+> rg -trust "^pub trait" | wc
+     23      96     972
+> rg -trust "^pub fn" | wc
+    188    1428   13712
+```
+
+Here are the **traits**:
+
+```shell
+> rg -trust "^pub trait" 
+core/reflection.rs
+431:pub trait Bxdf {
+485:pub trait Fresnel {
+
+core/primitive.rs
+16:pub trait Primitive {
+
+core/filter.rs
+11:pub trait Filter {
+
+core/camera.rs
+16:pub trait Camera {
+
+core/microfacet.rs
+12:pub trait MicrofacetDistribution {
+
+core/medium.rs
+266:pub trait PhaseFunction {
+271:pub trait Medium {
+
+core/light.rs
+26:pub trait Light {
+126:pub trait AreaLight: Light {
+
+core/interaction.rs
+28:pub trait Interaction {
+
+core/shape.rs
+16:pub trait Shape {
+
+core/lightdistrib.rs
+22:pub trait LightDistribution {
+
+core/material.rs
+26:pub trait Material {
+
+core/sampler.rs
+12:pub trait Sampler: SamplerClone {
+36:pub trait PixelSampler: Sampler {}
+38:pub trait GlobalSampler: Sampler {}
+40:pub trait SamplerClone {
+
+textures/imagemap.rs
+103:pub trait ImageTextureConvert<T> {
+
+core/texture.rs
+17:pub trait TextureMapping2D {
+77:pub trait Texture<T> {
+
+core/integrator.rs
+23:pub trait SamplerIntegrator {
+
+core/mipmap.rs
+392:pub trait Clampable {
 ```
 
 ## v0.4.2.
@@ -1696,3 +1777,7 @@ public **functions**:
 [blendPBRTv3]: https://osr.jstudios.ovh/InstallBlenderExporterOnly
 [plankgrid]: https://gitlab.com/jdb-walter/rs-pbrt-test-scenes/wikis/plankgrid
 [pbrt-vw-van]: https://gitlab.com/jdb-walter/rs-pbrt-test-scenes/wikis/pbrt-vw-van
+[floatfile]: https://www.janwalter.org/doc/rust/pbrt/core/floatfile/index.html
+[interpolation]: https://www.janwalter.org/doc/rust/pbrt/core/interpolation/index.html
+[fourier]: https://www.janwalter.org/doc/rust/pbrt/materials/fourier/index.html
+[reflection]: https://www.janwalter.org/doc/rust/pbrt/core/reflection/index.html
