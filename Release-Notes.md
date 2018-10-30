@@ -1,5 +1,25 @@
 # Release Notes
 
+## v0.4.4.
+
+There are mainly **two new shapes** being supported to be read from
+`.pbrt` files:
+
+1. NURBS (Non-Uniform Rational B-Splines) - see [shapes/nurbs][nurbs]
+2. Subdivision Surfaces - see [shapes/loopsubdiv][loopsubdiv]
+
+The related issues are:
+
+1. CreateNURBS (see [issue #65][issue_065])
+2. Implement 'Shape "loopsubdiv"' (see [issue #67][issue_067])
+3. Fix motion blur (see [issue #66][issue_066])
+
+I started to implement some [Python scripts][io_scene_pbrt] for
+[Blender][blender] to export to `rs_pbrt`. This is basically a simple
+way to create basic scene files for certain features of the renderer
+I'm working on. The repository also contains 4 new test scenes related
+to those topics.
+
 ## v0.4.3.
 
 I added a new test scene to the [GitLab repository][pbrt-vw-van],
@@ -1676,6 +1696,9 @@ public **functions**:
 [issue_061]: https://github.com/wahn/rs_pbrt/issues/61
 [issue_063]: https://github.com/wahn/rs_pbrt/issues/63
 [issue_064]: https://github.com/wahn/rs_pbrt/issues/64
+[issue_065]: https://github.com/wahn/rs_pbrt/issues/65
+[issue_066]: https://github.com/wahn/rs_pbrt/issues/66
+[issue_067]: https://github.com/wahn/rs_pbrt/issues/67
 [pest]: https://github.com/pest-parser/pest
 [openexr]: http://www.openexr.com
 [openexr_crate]: https://crates.io/crates/openexr
@@ -1721,3 +1744,6 @@ public **functions**:
 [interpolation]: https://www.janwalter.org/doc/rust/pbrt/core/interpolation/index.html
 [fourier]: https://www.janwalter.org/doc/rust/pbrt/materials/fourier/index.html
 [reflection]: https://www.janwalter.org/doc/rust/pbrt/core/reflection/index.html
+[nurbs]: https://www.janwalter.org/doc/rust/pbrt/shapes/nurbs/index.html
+[loopsubdiv]: https://www.janwalter.org/doc/rust/pbrt/shapes/loopsubdiv/index.html
+[io_scene_pbrt]: https://teahub.io/wahn/Blender
