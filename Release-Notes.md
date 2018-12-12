@@ -1,5 +1,9 @@
 # Release Notes
 
+## v0.4.5.
+
+The release notes are published [here][v0-4-5] from now on.
+
 ## v0.4.4.
 
 There are mainly **two new shapes** being supported to be read from
@@ -1747,3 +1751,4 @@ public **functions**:
 [nurbs]: https://www.janwalter.org/doc/rust/pbrt/shapes/nurbs/index.html
 [loopsubdiv]: https://www.janwalter.org/doc/rust/pbrt/shapes/loopsubdiv/index.html
 [io_scene_pbrt]: https://teahub.io/wahn/Blender
+[v0-4-5]: https://www.rs-pbrt.org/blog/2018-12-12-v0-4-5-release-notes
