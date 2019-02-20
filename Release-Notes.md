@@ -1,6 +1,12 @@
 # Release Notes
 
-## v0.4.5.
+## v0.5.1.
+
+[Release Notes for v0.5.1](https://www.rs-pbrt.org/blog/2019-02-19-v0-5-1-release-notes)
+
+## v0.5.0.
+
+[Release Notes for v0.5.0](https://www.rs-pbrt.org/blog/2019-01-16-v0-5-0-release-notes)
 
 The release notes are published [here][v0-4-5] from now on.
 
