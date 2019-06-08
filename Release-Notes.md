@@ -1,5 +1,9 @@
 # Release Notes
 
+## v0.6.0.
+
+[Release Notes for v0.6.0](https://www.rs-pbrt.org/blog/v0-6-0-release-notes)
+
 ## v0.5.3.
 
 [Release Notes for v0.5.3](https://www.rs-pbrt.org/blog/v0-5-3-release-notes)
@@ -10,11 +14,11 @@
 
 ## v0.5.1.
 
-[Release Notes for v0.5.1](https://www.rs-pbrt.org/blog/2019-02-19-v0-5-1-release-notes)
+[Release Notes for v0.5.1](https://www.rs-pbrt.org/blog/v0-5-1-release-notes)
 
 ## v0.5.0.
 
-[Release Notes for v0.5.0](https://www.rs-pbrt.org/blog/2019-01-16-v0-5-0-release-notes)
+[Release Notes for v0.5.0](https://www.rs-pbrt.org/blog/v0-5-0-release-notes)
 
 
 ## v0.4.5.
@@ -1768,4 +1772,4 @@ public **functions**:
 [nurbs]: https://www.janwalter.org/doc/rust/pbrt/shapes/nurbs/index.html
 [loopsubdiv]: https://www.janwalter.org/doc/rust/pbrt/shapes/loopsubdiv/index.html
 [io_scene_pbrt]: https://teahub.io/wahn/Blender
-[v0-4-5]: https://www.rs-pbrt.org/blog/2018-12-12-v0-4-5-release-notes
+[v0-4-5]: https://www.rs-pbrt.org/blog/v0-4-5-release-notes
