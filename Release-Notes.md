@@ -1,5 +1,9 @@
 # Release Notes
 
+## v0.6.1.
+
+[Release Notes for v0.6.1](https://www.rs-pbrt.org/blog/v0-6-1-release-notes)
+
 ## v0.6.0.
 
 [Release Notes for v0.6.0](https://www.rs-pbrt.org/blog/v0-6-0-release-notes)
